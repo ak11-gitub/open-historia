@@ -54,6 +54,53 @@ import { RELEASES } from "./notesReleases.js";
 // make UPDATES, newest first by date.
 const NEW_UPDATES = [
   {
+    // The game is renamed Turning Point (chosen by the owner, 2026-12-20), with built-in historical
+    // scenarios (scripts/presets/*-1914/1936/1962 specs, seeded on the website by web/libraryStore.js
+    // seedBuiltInPresets), a brass interface theme as the new default, and a free website that installs
+    // to a phone's home screen. Open Historia keeps its credit on the About page.
+    id: "2026-12-turning-point",
+    kind: "major",
+    date: "2026-12-20",
+    banners: [
+      {
+        theme: "turningPoint",
+        title: "Welcome to Turning Point",
+        subtitle: "The same game, a new name, and three new moments in history",
+        lead: "Pick a moment when history could have gone another way, lead any nation, and write what happens next. Turning Point is free, plays in your browser, and is built on Open Historia.",
+        sections: [
+          {
+            heading: "Three new scenarios",
+            icon: "map",
+            items: [
+              "The Last Summer, 1914: the day of the shots in Sarajevo, with the empires of Europe at peace for a few more weeks.",
+              "The Gathering Storm, 1936: the day German troops march into the Rhineland.",
+              "Thirteen Days, 1962: the morning Soviet missiles are found in Cuba.",
+              "Each has its own borders, cities and starting story, researched for that date. They are in your Scenarios beside Modern Day.",
+            ],
+          },
+          {
+            heading: "Play anywhere",
+            icon: "phone",
+            items: [
+              "Play in Safari on iPhone and iPad, or any browser on Windows, Mac and Android.",
+              "On iPhone, tap Share, then Add to Home Screen, and it opens like an app.",
+              "Your games are saved on your own device.",
+            ],
+          },
+          {
+            heading: "A new look",
+            icon: "palette",
+            items: [
+              "A new logo and a brass and charcoal interface. The earlier look is still in Settings if you prefer it.",
+              "The About page in Help credits Open Historia, which Turning Point is built on, and links to the source code.",
+            ],
+          },
+        ],
+        button: "Choose a moment",
+      },
+    ],
+  },
+  {
     // "remove the reccomended thing from command code on the popup when you start a game and dont have a configured key"
     // (the owner, 2026-11-10): GameUI/apiSetupPrompt.jsx ChoiceCard has no recommended badge or highlight.
     id: "2026-11-setup-choices-alike",
@@ -2754,7 +2801,7 @@ const NEW_UPDATES = [
         theme: "music",
         title: "The Music",
         subtitle: "A score for every campaign",
-        lead: "Open Historia has a soundtrack now, music by Scott Buckley that follows you from the menu to the battlefield.",
+        lead: "Turning Point has a soundtrack now, music by Scott Buckley that follows you from the menu to the battlefield.",
         sections: [
           {
             heading: "From the menu to the front",

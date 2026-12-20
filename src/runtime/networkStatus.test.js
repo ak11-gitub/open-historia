@@ -45,7 +45,8 @@ test("subscribing listens for both online and offline, and unsubscribing stops b
 
 test("offline, the map draws the bundled relief and asks no remote tile server", () => {
   const world = fs.readFileSync(new URL("../Game/Map/World.jsx", import.meta.url), "utf8");
-  assert.match(world, /const OFFLINE_RELIEF_TILES = "\/offline-relief\/\{z\}\/\{y\}\/\{x\}\.jpg";/);
+  // Under the site's base path (a website served from a folder, such as GitHub Pages).
+  assert.match(world, /const OFFLINE_RELIEF_TILES = `\$\{import\.meta\.env\?\.BASE_URL \?\? "\/"\}offline-relief\/\{z\}\/\{y\}\/\{x\}\.jpg`;/);
   const branch = world.slice(world.indexOf("  if (offline) {"), world.indexOf("// The scenario's basemap is the basemap"));
   assert.match(branch, /"offline-relief": \{/);
   assert.doesNotMatch(branch, /arcgis|amazonaws|terrain-source|ohbase/, "the offline style names no remote source");

@@ -186,7 +186,7 @@ export const useMapDocument = (initial) => {
   // Owner -> [r,g,b] palette (shared with the game map for export compatibility).
   useEffect(() => {
     let alive = true;
-    fetch("/assets/colors.json")
+    fetch(`${import.meta.env?.BASE_URL ?? "/"}assets/colors.json`)
       .then((r) => (r.ok ? r.json() : {}))
       .then((c) => {
         // Under what is there, never over it: a scenario's own palette may

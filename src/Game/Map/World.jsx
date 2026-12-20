@@ -103,7 +103,7 @@ const WORLD_RELIEF_PAINT = {
 // logged ~90 failed tile requests. The game carries its own copy of the same
 // ETOPO1 relief for that: levels 0-3, public domain (public/offline-relief/
 // SOURCE.txt), overzoomed past z3 and dimmed as it blurs.
-const OFFLINE_RELIEF_TILES = "/offline-relief/{z}/{y}/{x}.jpg";
+const OFFLINE_RELIEF_TILES = `${import.meta.env?.BASE_URL ?? "/"}offline-relief/{z}/{y}/{x}.jpg`;
 
 const OFFLINE_RELIEF_PAINT = {
   "raster-resampling": "linear",

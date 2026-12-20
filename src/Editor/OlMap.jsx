@@ -3984,7 +3984,7 @@ const OlMap = ({
     const esri = customActive ? null : editorBasemapById(basemap);
     let base = null;
     fitBackgroundsRef.current.tiles = esri && !online
-      ? { kind: "tiles", template: "/offline-relief/{z}/{y}/{x}.jpg", maxZoom: 3 }
+      ? { kind: "tiles", template: `${import.meta.env?.BASE_URL ?? "/"}offline-relief/{z}/{y}/{x}.jpg`, maxZoom: 3 }
       : esri
         ? { kind: "tiles", template: esriXyzUrl(esri.service), maxZoom: esri.maxZoom }
         : !customActive && basemap === "osm"
@@ -3992,7 +3992,7 @@ const OlMap = ({
           : null;
     if (esri && !online) {
       base = new TileLayer({
-        source: new XYZ({ url: "/offline-relief/{z}/{y}/{x}.jpg", maxZoom: 3 }),
+        source: new XYZ({ url: `${import.meta.env?.BASE_URL ?? "/"}offline-relief/{z}/{y}/{x}.jpg`, maxZoom: 3 }),
         opacity: 0.72,
       });
     } else if (esri) {

@@ -656,7 +656,7 @@ export const ReleaseNotice = ({ update, onClose }) => {
 
       <div className="ohr-hud">
         <div className="ohr-hud-mark">
-          <img alt="" src="/logo.png" />
+          <img alt="" src={`${import.meta.env?.BASE_URL ?? "/"}logo.png`} />
           <span data-no-translate>{update.version}</span>
         </div>
         <div className="ohr-hud-bar"><span /></div>

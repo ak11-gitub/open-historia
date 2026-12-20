@@ -9,11 +9,11 @@ import { translateNow } from "./translator.js";
 // files exist in /public. Missing files are skipped (see the preload check), so
 // the screen never flashes a broken image.
 const LOADING_IMAGES = [
-  "/loading_screen.jpg",
-  "/loading_screen_2.jpg",
-  "/loading_screen_3.jpg",
-  "/loading_screen_4.jpg",
-  "/loading_screen_5.webp",
+  `${import.meta.env?.BASE_URL ?? "/"}loading_screen.jpg`,
+  `${import.meta.env?.BASE_URL ?? "/"}loading_screen_2.jpg`,
+  `${import.meta.env?.BASE_URL ?? "/"}loading_screen_3.jpg`,
+  `${import.meta.env?.BASE_URL ?? "/"}loading_screen_4.jpg`,
+  `${import.meta.env?.BASE_URL ?? "/"}loading_screen_5.webp`,
 ];
 const IMAGE_ROTATE_MS = 4500;
 
@@ -387,9 +387,9 @@ const StartupScreen = ({
       {/* Title row */}
       <div className="ss-top-row">
       <div className="ss-identity">
-      <img className="ss-logo" src="/logo.png" alt="Open Historia" />
+      <img className="ss-logo" src={`${import.meta.env?.BASE_URL ?? "/"}logo.png`} alt="Turning Point" />
       <div className="ss-title-block">
-      <div className="ss-game-name">Open Historia</div>
+      <div className="ss-game-name">Turning Point</div>
       <div className="ss-title">
       {title}
       </div>

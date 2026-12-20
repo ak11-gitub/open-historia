@@ -7,14 +7,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#111113" />
   <link rel="icon" type="image/jpeg" href="/logo.png" />
-  <title>Troubleshooting — Open Historia Wiki</title>
+  <title>Troubleshooting — Turning Point Wiki</title>
   <link rel="canonical" href="https://openhistoria.com/wiki/troubleshooting/" />
   <meta name="description" content="Blank maps, WebGL, greyed-out AI, slow turns, updates at launch, community hub and CORS errors, and the other things that go wrong." />
 
   <meta property="og:type" content="article" />
-  <meta property="og:site_name" content="Open Historia" />
+  <meta property="og:site_name" content="Turning Point" />
   <meta property="og:url" content="https://openhistoria.com/wiki/troubleshooting/" />
-  <meta property="og:title" content="Troubleshooting — Open Historia Wiki" />
+  <meta property="og:title" content="Troubleshooting — Turning Point Wiki" />
   <meta property="og:description" content="Blank maps, WebGL, greyed-out AI, slow turns, updates at launch, community hub and CORS errors, and the other things that go wrong." />
   <meta property="og:image" content="https://raw.githubusercontent.com/Open-Historia/open-historia/main/public/loading_screen.jpg" />
   <meta property="og:image:type" content="image/jpeg" />
@@ -22,7 +22,7 @@
   <meta property="og:image:height" content="720" />
 
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Troubleshooting — Open Historia Wiki" />
+  <meta name="twitter:title" content="Troubleshooting — Turning Point Wiki" />
   <meta name="twitter:description" content="Blank maps, WebGL, greyed-out AI, slow turns, updates at launch, community hub and CORS errors, and the other things that go wrong." />
   <meta name="twitter:image" content="https://raw.githubusercontent.com/Open-Historia/open-historia/main/public/loading_screen.jpg" />
 
@@ -37,7 +37,7 @@
     {
       "@type": "ListItem",
       "position": 1,
-      "name": "Open Historia",
+      "name": "Turning Point",
       "item": "https://openhistoria.com/"
     },
     {
@@ -59,7 +59,7 @@
 <body>
 <header>
   <div class="wrap nav">
-    <a class="brand" href="/"><img class="mark" src="/icon-192.png" alt="" width="28" height="28" /> Open Historia</a>
+    <a class="brand" href="/"><img class="mark" src="/icon-192.png" alt="" width="28" height="28" /> Turning Point</a>
     <nav class="nav-links">
       <a href="/#features">Features</a>
       <a class="nav-keep" href="/wiki/">Wiki</a>
@@ -107,7 +107,7 @@
 
   <main class="wiki-main">
     <nav class="breadcrumbs" aria-label="Breadcrumb">
-      <a href="/">Open Historia</a> <span aria-hidden="true">/</span> <a href="/wiki/">Wiki</a> <span aria-hidden="true">/</span> Troubleshooting
+      <a href="/">Turning Point</a> <span aria-hidden="true">/</span> <a href="/wiki/">Wiki</a> <span aria-hidden="true">/</span> Troubleshooting
     </nav>
     <h1>Troubleshooting</h1>
     <p class="tagline">Blank maps, WebGL, greyed-out AI, slow turns, updates at launch, community hub and CORS errors, and the other things that go wrong.</p>
@@ -123,7 +123,7 @@ game starts; the first visit downloads about 35 MB of them. Reload; if it persis
 site&#39;s cache and try again, check that nothing (an ad blocker, a firewall) is blocking the site&#39;s
 own files, or use the desktop or Android app, which keep the map on the device.</p>
 <p><strong>On desktop.</strong> The map data failed to download on first launch. It is fetched separately from
-the installer, once, behind the <strong>Setting up Open Historia</strong> screen. Restart the app and let that
+the installer, once, behind the <strong>Setting up Turning Point</strong> screen. Restart the app and let that
 screen finish. From a source checkout, run <code>node scripts/fetch-map-assets.mjs</code>.</p>
 <p class="beta-note"><b>On beta the setup screen says when the download fails</b>, with
 <b>Try again</b>, or <b>Continue without the map</b> to open the game anyway.</p><p><strong>On Android.</strong> The current app carries the map inside it and needs no connection to draw it.
@@ -313,7 +313,7 @@ and apply it.</li>
 occasionally produces nonsense, and repairing it is part of running a long campaign.</p>
 <h2 id="the-game-updates-when-it-opens">The game updates when it opens</h2>
 <p><strong>On a computer</strong>, opening the desktop app checks for an update first. When there is one, an
-<strong>Updating Open Historia</strong> screen downloads only the parts of the game that changed and restarts
+<strong>Updating Turning Point</strong> screen downloads only the parts of the game that changed and restarts
 on the new version, with your games kept. <strong>Open the game now</strong> plays on the version you have;
 the update then installs when you close the game. An update that has failed to download twice at
 launch is not tried at launch again, so a broken one cannot hold every start up: the banner offers
@@ -352,7 +352,7 @@ Open Anyway</strong>, and confirm. On macOS 14 and earlier, right-click the app 
 instead. Once only.</p>
 <p>If it still closes at once, send the bug report below with the crash report macOS wrote: in
 Finder, <strong>Go → Go to Folder…</strong> <code>~/Library/Logs/DiagnosticReports</code>, and the newest file whose name
-starts with <code>Open Historia</code>.</p>
+starts with <code>Turning Point</code>.</p>
 <h2 id="reporting-a-bug">Reporting a bug</h2>
 <p><strong>Turn on detailed logging first</strong> — ☰ → Settings → Advanced → Diagnostics — then reproduce the
 problem. It records
@@ -370,7 +370,7 @@ failure&#39;s details — for a turn, the model&#39;s raw response in full — i
 block at the top. Attach the file. With the diagnostics log turned off there is no log to save, so
 the button copies the one failure instead, under its old label (<b>Copy debugging message</b> or
 <b>Copy for a bug report</b>). The Android app saves the file to your phone&#39;s Downloads folder,
-under <strong>Open Historia</strong>; if a file cannot be saved, the report goes to the clipboard instead and
+under <strong>Turning Point</strong>; if a file cannot be saved, the report goes to the clipboard instead and
 the button says so.</p>
 <p>Include your platform, your build (stable or beta), your provider and model, and what you were
 doing.</p>
@@ -379,7 +379,7 @@ doing.</p>
         <a class="prev" href="/wiki/ai-providers/"><span>← Previous</span><b>AI providers &amp; models</b></a>
         <span></span>
       </nav>
-    <p class="wiki-stale">Open Historia is under active development on two channels, and this
+    <p class="wiki-stale">Turning Point is under active development on two channels, and this
       wiki is written by hand — a page can fall behind a release. Last checked against the game on <b>2026-10-25</b> · main <code>6e6239c4</code> · beta <code>d7e8fa85</code>. If something
       here does not match what you see in the game, trust the game and
       <a href="https://discord.gg/QaqAK7fQAg" target="_blank" rel="noopener">say so on Discord</a>.</p>
@@ -388,7 +388,7 @@ doing.</p>
 
 <footer>
   <div class="wrap">
-    <img class="mark" src="/icon-192.png" alt="" width="22" height="22" loading="lazy" /> <b>Open Historia</b> · AGPL-3.0 licensed ·
+    <img class="mark" src="/icon-192.png" alt="" width="22" height="22" loading="lazy" /> <b>Turning Point</b> · AGPL-3.0 licensed ·
     <a href="/">Home</a> ·
     <a href="/wiki/">Wiki</a> ·
     <a href="https://github.com/Open-Historia/open-historia" target="_blank" rel="noopener">GitHub</a> ·
@@ -396,7 +396,7 @@ doing.</p>
     <a href="/privacy/">Privacy</a> ·
     <a href="/privacy/#choices" data-consent-open>Privacy choices</a> ·
     <a href="/sitemap.xml">Sitemap</a>
-    <p class="foot-legal">Open Historia is an independent, open-source project and is not affiliated with, endorsed, sponsored, approved, or authorized by Pax Historia. Pax Historia has no involvement in the development, operation, or distribution of Open Historia. Pax Historia™ and all associated trademarks, trade names, and logos are the exclusive property of Pax Historia.</p>
+    <p class="foot-legal">Turning Point is an independent, open-source project and is not affiliated with, endorsed, sponsored, approved, or authorized by Pax Historia. Pax Historia has no involvement in the development, operation, or distribution of Turning Point. Pax Historia™ and all associated trademarks, trade names, and logos are the exclusive property of Pax Historia.</p>
   </div>
 </footer>
 

@@ -1,0 +1,79 @@
+# Turning Point — builds the browser game and publishes it free on GitHub Pages.
+# AGPL-3.0-or-later (see LICENSE). Built on Open Historia's web build.
+#
+# The game is served at https://<owner>.github.io/<repo>/ and plays in Safari on
+# iPhone and iPad (Share, then Add to Home Screen, installs it like an app) and in
+# any browser on Windows, Mac, Linux and Android. Every push to main redeploys it.
+#
+# The build downloads the six map files pinned in scripts/map-assets.web.json from
+# Open Historia's map-data release, builds the historical scenarios from
+# scripts/presets/*.spec.mjs, and lays both into dist-web/.
+name: Deploy to GitHub Pages
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths-ignore:
+      - "**.md"
+      - "mobile/**"
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    # Only main is published, also when the workflow is started by hand.
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Restore the map data
+        uses: actions/cache@v4
+        with:
+          path: map-cache
+          key: web-map-data-${{ hashFiles('scripts/map-assets.web.json') }}
+
+      - name: Build the game
+        env:
+          PAGES_BASE: /${{ github.event.repository.name }}/
+        run: npm run build:pages
+
+      - name: Refuse files over GitHub Pages' 100 MB limit
+        run: |
+          big=$(find dist-web -type f -size +95M)
+          if [ -n "$big" ]; then
+            echo "::error::Files too large for GitHub Pages:"; echo "$big"
+            exit 1
+          fi
+          echo "dist-web is $(du -sh dist-web | cut -f1)."
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist-web
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

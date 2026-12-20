@@ -126,7 +126,7 @@ export const PAST_UPDATES = Object.freeze([
             "heading": "The door",
             "icon": "wall",
             "items": [
-              "After the loading screen, a vault door with the Open Historia mark as its wheel stands before the menu.",
+              "After the loading screen, a vault door with the Turning Point mark as its wheel stands before the menu.",
               "Click it: the wheel turns, the bolts draw back, and the door opens in three heavy leaves.",
               "A switch in Settings turns the door off, and with Reduce motion it simply fades away."
             ]
@@ -313,7 +313,7 @@ export const PAST_UPDATES = Object.freeze([
         },
         "title": "Updates in Moments",
         "subtitle": "Smaller downloads, checked files",
-        "lead": "Keeping Open Historia up to date is quicker, and every file from the community hub is checked before you get it.",
+        "lead": "Keeping Turning Point up to date is quicker, and every file from the community hub is checked before you get it.",
         "sections": [
           {
             "heading": "Desktop updates",
@@ -441,7 +441,7 @@ export const PAST_UPDATES = Object.freeze([
             "heading": "Elsewhere",
             "icon": "people",
             "items": [
-              "Discord shows Playing Open Historia, with your country, scenario, in-game date and time played.",
+              "Discord shows Playing Turning Point, with your country, scenario, in-game date and time played.",
               "It works from the desktop app and the downloadable server; outside a game it reads In the main menu.",
               "When Android stops the app's page to free memory, the app rebuilds it instead of closing."
             ]
@@ -634,7 +634,7 @@ export const PAST_UPDATES = Object.freeze([
             "items": [
               "The world map is inside the app, so a game plays without finding a server, even in airplane mode.",
               "Exports and the log file save to your phone, and AI models on your own network can be reached.",
-              "A second app, Open Historia Beta, installs beside the stable one.",
+              "A second app, Turning Point Beta, installs beside the stable one.",
               "In the background the app rests, so it no longer drains the battery."
             ]
           },
@@ -918,7 +918,7 @@ export const PAST_UPDATES = Object.freeze([
           "The desktop app downloads and installs its own updates, then restarts into the new version.",
           "A captured region shows its new owner's flag, name and statistics, and its chat opens with the new owner.",
           "One unrecognised place name in a turn can no longer hand a whole country to someone else.",
-          "Every Discord link now leads to the new Open Historia server.",
+          "Every Discord link now leads to the new Turning Point server.",
           "The browser demo says it is a demo before you start, with a link to the desktop app."
         ]
       }

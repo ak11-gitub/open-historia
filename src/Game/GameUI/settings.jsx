@@ -1052,7 +1052,7 @@ const AgentConnectionHelp = ({ connection = null }) => {
         <div style={helperStyle}>
         <p style={{ margin: "0 0 0.5rem" }}>What you start (the kinds ticked below) waits for your own Agent, on your own subscription. No API key is used.</p>
         <p style={{ margin: "0 0 0.5rem" }}>Open a terminal in the Agent folder, start Claude Code, Codex, OpenCode or Antigravity CLI there, signed in with your own account, and type /answer whenever something is waiting. One /answer answers all of it, a whole time skip included.</p>
-        <p style={{ margin: "0 0 0.5rem" }}>The first /answer asks which models to use for Open Historia. The game never starts your Agent and never reads its sign-in.</p>
+        <p style={{ margin: "0 0 0.5rem" }}>The first /answer asks which models to use for Turning Point. The game never starts your Agent and never reads its sign-in.</p>
         <p style={{ margin: "0 0 0.5rem" }}>Anything unticked, and what the game starts by itself (background diplomacy, idle chats, automatic stat tracking), goes to the entry below it.</p>
         <p style={{ margin: 0 }}>With nothing below it, those don't run. Add an entry below it, such as a free Gemini key, to keep them.</p>
         </div>
@@ -2259,7 +2259,7 @@ const DiagnosticsPanel = () => {
         {/* The save itself as a second file, for a report a maintainer has to
             reproduce: the log fingerprints the prompts, the game is what a prompt
             can be rebuilt from. Offered in the Android app too since files save
-            to Downloads/Open Historia there (runtime/saveFile.js). */}
+            to Downloads/Turning Point there (runtime/saveFile.js). */}
         {(
         <button
         type="button"
@@ -2392,10 +2392,10 @@ const diagnosticsButton = {
 
 // The guides are site pages. The Android app leaves them out of the APK
 // (mobile/scripts/stage-www.mjs), so there it opens the website's copy.
-const GUIDES_HREF = import.meta.env.VITE_OH_NATIVE ? "https://openhistoria.com/guides/" : "/guides/";
+const GUIDES_HREF = import.meta.env.VITE_OH_NATIVE ? "https://openhistoria.com/guides/" : `${import.meta.env?.BASE_URL ?? "/"}guides/`;
 // The privacy policy, from the same place as the guides: the desktop serves its
 // own copy, the website its root page, and the Android app links to the website.
-const PRIVACY_HREF = import.meta.env.VITE_OH_NATIVE ? "https://openhistoria.com/privacy/" : "/privacy/";
+const PRIVACY_HREF = import.meta.env.VITE_OH_NATIVE ? "https://openhistoria.com/privacy/" : `${import.meta.env?.BASE_URL ?? "/"}privacy/`;
 
 const QuickAction = ({ title, description, symbol, tone = "neutral", onClick, href, compact = false }) => {
     const tones = {
@@ -3307,7 +3307,7 @@ const QuickMenuPanel = ({ title, description, children }) => (
 
 const ContextSummaryCard = ({ context }) => {
     const rows = [
-        { label: "Scenario", value: context?.scenarioName || context?.gameName || "Open Historia" },
+        { label: "Scenario", value: context?.scenarioName || context?.gameName || "Turning Point" },
         { label: "Playing as", value: context?.countryName || "—" },
         { label: "Date", value: context?.date || "—" },
     ];
@@ -3537,7 +3537,7 @@ const SettingsMenu = ({
         panelContent = (
             <QuickMenuPanel title="Help" description="Guides, bug reporting and community links.">
                 <div style={grid}>
-                    <QuickAction title="Wiki" description="How-to pages and setup help" symbol="?" href="/wiki/" />
+                    <QuickAction title="Wiki" description="How-to pages and setup help" symbol="?" href={`${import.meta.env?.BASE_URL ?? "/"}wiki/`} />
                     <QuickAction
                         title={updateCheckResult.status === "checking" ? "Checking for updates…" : "Check for updates"}
                         description={appUpdateCheckDescription(updateCheckResult)}
@@ -3547,6 +3547,7 @@ const SettingsMenu = ({
                     />
                     {reportBugUrl && <QuickAction title="Report a Bug" description="Open the issue/report page" symbol="!" tone="amber" href={reportBugUrl} />}
                     <QuickAction title="Privacy" description="What the game keeps and sends" symbol="§" href={PRIVACY_HREF} />
+                    <QuickAction title="About" description="Credits, licence and source code" symbol="i" href={`${import.meta.env?.BASE_URL ?? "/"}about/`} />
                 </div>
                 <div style={{ alignItems: isMobile ? "stretch" : "center", display: "flex", flexDirection: isMobile ? "column" : "row", gap: "0.55rem", justifyContent: "space-between" }}>
                     <span style={{ color: "rgba(255,255,255,0.24)", fontSize: "0.6rem" }}>Community</span>
@@ -3608,10 +3609,10 @@ const SettingsMenu = ({
         }}
         >
             <div style={{ alignItems: "center", borderBottom: "1px solid rgba(255,255,255,0.07)", display: "flex", gap: "0.75rem", margin: "-0.1rem -0.1rem 0.75rem", padding: "0 0.1rem 0.7rem" }}>
-                <img alt="Open Historia" src="/logo.png" style={{ borderRadius: "8px", flexShrink: 0, height: "2.25rem", width: "2.25rem" }} />
+                <img alt="Turning Point" src={`${import.meta.env?.BASE_URL ?? "/"}logo.png`} style={{ borderRadius: "8px", flexShrink: 0, height: "2.25rem", width: "2.25rem" }} />
                 <div style={{ flex: 1, minWidth: 0 }}>
                     <div style={{ alignItems: "baseline", display: "flex", flexWrap: "wrap", gap: "0.35rem 0.55rem" }}>
-                        <span style={{ color: "#f8fafc", fontSize: "0.92rem", fontWeight: 900 }}>{context?.scenarioName || context?.gameName || "Open Historia"}</span>
+                        <span style={{ color: "#f8fafc", fontSize: "0.92rem", fontWeight: 900 }}>{context?.scenarioName || context?.gameName || "Turning Point"}</span>
                     </div>
                     <div style={{ color: "rgba(255,255,255,0.34)", fontSize: "0.61rem", marginTop: "0.15rem", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
                         {[context?.countryName ? `Playing as ${context.countryName}` : "", context?.date || ""].filter(Boolean).join(" · ") || "Game menu"}

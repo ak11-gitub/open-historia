@@ -127,10 +127,10 @@ export const UpdateHistory = ({ onClose, updates = UPDATES }) => {
         style={{ background: "#0b0c0f", color: INK, display: "flex", flexDirection: "column", fontFamily: "sans-serif", inset: 0, position: "fixed", zIndex: NOTICE_Z - 10, ...motion(still, "ohUpdFade", 250) }}
       >
         <div style={{ alignItems: "center", borderBottom: `1px solid ${LINE}`, display: "flex", flexShrink: 0, gap: "0.8rem", padding: `calc(0.8rem + ${SAFE_TOP}) calc(1rem + ${SAFE_RIGHT}) 0.8rem calc(1rem + ${SAFE_LEFT})` }}>
-          <img alt="" src="/logo.png" style={{ height: "2.2rem", width: "2.2rem" }} />
+          <img alt="" src={`${import.meta.env?.BASE_URL ?? "/"}logo.png`} style={{ height: "2.2rem", width: "2.2rem" }} />
           <div style={{ flex: 1, minWidth: 0 }}>
             <div style={{ fontSize: "1.05rem", fontWeight: 850 }}>Update history</div>
-            <div style={{ color: FAINT, fontSize: "0.74rem" }}>Every update to Open Historia, newest first.</div>
+            <div style={{ color: FAINT, fontSize: "0.74rem" }}>Every update to Turning Point, newest first.</div>
           </div>
           <button
             aria-label="Close"
