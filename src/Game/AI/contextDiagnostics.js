@@ -144,6 +144,7 @@ export const CONTEXT_PROFILES = Object.freeze({
 const TASK_PROFILE_MAP = Object.freeze({
   chatActions: CONTEXT_PROFILE_KEYS.DIPLOMACY,
   demandCheck: CONTEXT_PROFILE_KEYS.DIPLOMACY,
+  orderReferee: CONTEXT_PROFILE_KEYS.PLAYER_ACTION,
   spyIntercept: CONTEXT_PROFILE_KEYS.DIPLOMACY,
   intelligenceAssessment: CONTEXT_PROFILE_KEYS.ADVISOR,
   politicalLandscape: CONTEXT_PROFILE_KEYS.ADVISOR,

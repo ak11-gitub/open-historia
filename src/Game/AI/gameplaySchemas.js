@@ -1,4 +1,5 @@
 import { DEMAND_CHECK_OUTCOMES } from "../../runtime/demandCheck.js";
+import { ORDER_REFEREE_VERDICTS } from "../../runtime/orderReferee.js";
 import { STATS_BACKEND_FIELD, STATS_BACKEND_KEYS } from "../../runtime/statsBackend.js";
 import { EVENT_TAG_ENUM, MAX_EVENT_TAGS } from "../../runtime/eventTags.js";
 import { normalizeEventPresentation } from "../../runtime/eventQuote.js";
@@ -2000,6 +2001,35 @@ export const DESCRIPTION_TO_ACTION_SCHEMA = {
   additionalProperties: false,
 };
 
+// The referee's rulings on the player's orders before a time skip
+// (runtime/orderReferee.js). One ruling per order, each verdict from a fixed list.
+export const ORDER_REFEREE_SCHEMA = {
+  type: "object",
+  description: "How far each of the player's orders can realistically go in this period.",
+  properties: {
+    rulings: {
+      type: "array",
+      items: {
+        type: "object",
+        properties: {
+          actionId: textSchema("The order's id, exactly as given in brackets."),
+          verdict: {
+            type: "string",
+            enum: [...ORDER_REFEREE_VERDICTS],
+            description: "plausible: within reach as ordered. stretch: only partly, slowly or at a high cost. implausible: beyond this country's reach in this period.",
+          },
+          reason: textSchema("One short sentence: the real-world constraint that decides it. Empty for plausible."),
+          realisticOutcome: textSchema("One short sentence: the most this order can achieve in this period. Empty for plausible."),
+        },
+        required: ["actionId", "verdict", "reason", "realisticOutcome"],
+        additionalProperties: false,
+      },
+    },
+  },
+  required: ["rulings"],
+  additionalProperties: false,
+};
+
 // Whether a reply in the one-on-one thread between the player and their own
 // Overlord or Puppet makes, answers or settles a demand (runtime/demandCheck.js).
 // Both fields REQUIRED, the outcome from a fixed list: a demand used to be marked
@@ -3848,6 +3878,7 @@ export const GAMEPLAY_SCHEMAS = Object.freeze({
   autoJumpForward: JUMP_ANSWER_CHECKED_SCHEMA,
   descriptionToAction: DESCRIPTION_TO_ACTION_SCHEMA,
   demandCheck: DEMAND_CHECK_SCHEMA,
+  orderReferee: ORDER_REFEREE_SCHEMA,
   chatActions: CHAT_ACTIONS_SCHEMA,
   eventConsolidator: EVENT_CONSOLIDATOR_SCHEMA,
   interactiveCreation: INTERACTIVE_CREATION_SCHEMA,
@@ -3985,6 +4016,12 @@ export const DEMAND_CHECK_TOOL = makeTool(
   "submit_demand_check",
   "Submit what this reply does about a demand between an overlord and its own puppet state.",
   DEMAND_CHECK_SCHEMA,
+);
+
+export const ORDER_REFEREE_TOOL = makeTool(
+  "submit_order_referee",
+  "Submit a ruling on how far each of the player's orders can realistically go in this period.",
+  ORDER_REFEREE_SCHEMA,
 );
 
 export const EVENT_CONSOLIDATOR_TOOL = makeTool(
@@ -4134,6 +4171,7 @@ export const GAMEPLAY_TOOLS = Object.freeze({
   autoJumpForward: AUTO_JUMP_FORWARD_TOOL,
   descriptionToAction: DESCRIPTION_TO_ACTION_TOOL,
   demandCheck: DEMAND_CHECK_TOOL,
+  orderReferee: ORDER_REFEREE_TOOL,
   chatActions: CHAT_ACTIONS_TOOL,
   eventConsolidator: EVENT_CONSOLIDATOR_TOOL,
   interactiveCreation: INTERACTIVE_CREATION_TOOL,

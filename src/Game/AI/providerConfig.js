@@ -277,6 +277,7 @@ export const AI_TASK_ROUTING = [
     { key: "interactiveSummary", label: "Interactive event summary", hint: "Small model", group: "Player" },
     { key: "spyIntercept", label: "Spy intercept", hint: "Small/mid-tier model", group: "Player" },
     { key: "intelligenceAssessment", label: "Intelligence assessment", hint: "Mid-tier model", group: "Player" },
+    { key: "orderReferee", label: "Order referee", hint: "Small model: rules how far each order can go before a time skip", group: "Simulation" },
     { key: "demandCheck", label: "Demand check", hint: "Small model: reads a leader's answer to a demand", group: "Player" },
     // Only with Translate with my AI on (runtime/aiTranslation.js).
     { key: "translation", label: "Translation", hint: "Small/mid-tier: game text in your language, with Translate with my AI on", group: "Player" },
