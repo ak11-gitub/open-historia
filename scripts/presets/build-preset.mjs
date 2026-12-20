@@ -267,6 +267,27 @@ world.ownerCodes = [...new Set(regionFeatures.map((f) => f.properties.owner).fil
 // Built name-keyed, so mark it migrated: otherwise the store runs the migrator
 // over a freshly-generated preset on first read.
 world.ownerSchema = OWNER_SCHEMA;
+// Keyed by the owner's name, which is what the game's flag lookup reads first
+// (runtime/polityFlags.js), so an era flag wins over the modern stock flag.
+// Checked before anything is written, so a bad flag leaves no half-built scenario.
+let flags = null;
+if (spec.flags && typeof spec.flags === "object") {
+  const FLAGS_DIR = path.join(PROJECT_ROOT, "scripts", "presets", "flags");
+  const owners = new Set(world.ownerCodes);
+  flags = {};
+  const flagErrors = [];
+  for (const [ref, key] of Object.entries(spec.flags)) {
+    const owner = spec.polities?.[ref] ? polityName(ref) : ref;
+    if (!owners.has(owner)) flagErrors.push(`flags: "${ref}" is not a country on this map`);
+    const file = path.join(FLAGS_DIR, `${key}.png`);
+    if (!existsSync(file)) { flagErrors.push(`flags: no flag image "${key}" (run fetch-historical-flags.mjs)`); continue; }
+    flags[owner] = `data:image/png;base64,${readFileSync(file).toString("base64")}`;
+  }
+  if (flagErrors.length) {
+    console.error(`[build-preset] ERROR: spec flag validation failed:\n  - ${flagErrors.join("\n  - ")}`);
+    process.exit(1);
+  }
+}
 writeJson(path.join(scenarioDir, "world.json"), world);
 
 // Guarantee a color for every owner in the map (curated where known, else a
@@ -287,26 +308,7 @@ writeJson(path.join(scenarioDir, "colors.json"), colors);
 // spec.flags maps a polity code, or the name of a country that kept its modern
 // owner, to a historical flag in scripts/presets/flags/<key>.png (fetched from
 // Wikimedia Commons by fetch-historical-flags.mjs; sources in SOURCES.json).
-// Keyed by the owner's name, which is what the game's flag lookup reads first
-// (runtime/polityFlags.js), so an era flag wins over the modern stock flag.
-if (spec.flags && typeof spec.flags === "object") {
-  const FLAGS_DIR = path.join(PROJECT_ROOT, "scripts", "presets", "flags");
-  const owners = new Set(world.ownerCodes);
-  const flags = {};
-  const flagErrors = [];
-  for (const [ref, key] of Object.entries(spec.flags)) {
-    const owner = spec.polities?.[ref] ? polityName(ref) : ref;
-    if (!owners.has(owner)) flagErrors.push(`flags: "${ref}" is not a country on this map`);
-    const file = path.join(FLAGS_DIR, `${key}.png`);
-    if (!existsSync(file)) { flagErrors.push(`flags: no flag image "${key}" (run fetch-historical-flags.mjs)`); continue; }
-    flags[owner] = `data:image/png;base64,${readFileSync(file).toString("base64")}`;
-  }
-  if (flagErrors.length) {
-    console.error(`[build-preset] ERROR: spec flag validation failed:\n  - ${flagErrors.join("\n  - ")}`);
-    process.exit(1);
-  }
-  writeJson(path.join(scenarioDir, "flags.json"), flags);
-}
+if (flags) writeJson(path.join(scenarioDir, "flags.json"), flags);
 writeFileSync(
   path.join(scenarioDir, "regions.geojson"),
   JSON.stringify({ type: "FeatureCollection", features: regionFeatures }),

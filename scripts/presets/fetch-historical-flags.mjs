@@ -12,7 +12,7 @@
 // SOURCES.json keeps, for each key, the Commons file it came from, so anyone can
 // check a flag against its source and its licence there. Commons rate-limits
 // quick clients, so the downloads are spaced out.
-import { readFileSync, writeFileSync, existsSync, mkdirSync, mkdtempSync } from "node:fs";
+import { readFileSync, writeFileSync, existsSync, mkdirSync, mkdtempSync, rmSync } from "node:fs";
 import { createRequire } from "node:module";
 import os from "node:os";
 import path from "node:path";
@@ -34,7 +34,7 @@ const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 const download = async (title, file) => {
   const source = `https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(title.replace(/ /g, "_"))}`;
   for (let attempt = 0; attempt < 4; attempt += 1) {
-    const response = await fetch(source, { headers: { "User-Agent": USER_AGENT } });
+    const response = await fetch(source, { headers: { "User-Agent": USER_AGENT }, signal: AbortSignal.timeout(60000) });
     if (response.status === 429) { await sleep(15000 * (attempt + 1)); continue; }
     if (!response.ok) throw new Error(`${title}: HTTP ${response.status}`);
     writeFileSync(file, Buffer.from(await response.arrayBuffer()));
@@ -75,4 +75,5 @@ for (const [key, { title }] of pending) {
   }
 }
 await browser.close();
+if (!svgDirArg) rmSync(svgDir, { recursive: true, force: true });
 if (failed) process.exit(1);
