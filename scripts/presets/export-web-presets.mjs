@@ -23,7 +23,7 @@ const SCENARIOS_DIR = path.join(ROOT, "server", "data", "scenarios");
 const OUT_DIR = path.join(ROOT, "public", "presets");
 
 // Oldest first: the order the library lists them after Modern Day.
-export const WEB_PRESETS = ["great-war-1914", "rhineland-1936", "missile-crisis-1962"];
+const WEB_PRESETS = ["great-war-1914", "rhineland-1936", "missile-crisis-1962"];
 
 const readJson = (dir, rel, fallback) => {
   const file = path.join(dir, rel);

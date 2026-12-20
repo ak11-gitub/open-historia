@@ -2272,7 +2272,7 @@ const seedBuiltInPresets = () => (_presetSeeding ??= (async () => {
     const id = typeof entry?.id === "string" ? entry.id : "";
     const revision = Number(entry?.revision) || 1;
     if (!id || /[^a-z0-9-]/.test(id) || (done[id] ?? 0) >= revision) continue;
-    const response = await fetch(`${base}presets/${id}.json`);
+    const response = await fetch(`${base}presets/${id}.json`, { cache: "no-cache" });
     if (!response.ok) continue;
     const bundle = await response.json();
     const selected = (await getScenarioManifest()).selectedScenarioId;
