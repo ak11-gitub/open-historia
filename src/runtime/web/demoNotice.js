@@ -47,7 +47,9 @@ const demoAcknowledged = () => {
 // The Android app is this same bundle packaged with Capacitor: the app IS the
 // real thing, keeps its own games and its own copy of the map, and has no
 // desktop app to send its player to, so it never shows this.
-export const shouldShowDemoNotice = () => !isNativeApp() && !demoAcknowledged();
+// Turning Point is played in the browser first, so the notice that sends players to
+// a desktop download is off unless a build asks for it (VITE_DEMO_NOTICE=1).
+export const shouldShowDemoNotice = () => import.meta.env?.VITE_DEMO_NOTICE === "1" && !isNativeApp() && !demoAcknowledged();
 
 export const showDemoNotice = () => {
   if (typeof document === "undefined" || !shouldShowDemoNotice() || document.getElementById("oh-demo-root")) return;

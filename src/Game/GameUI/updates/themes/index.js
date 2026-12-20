@@ -25,9 +25,11 @@ import { ROSTRA_CHROME } from "./rostraChrome.js";
 import { SEASONS_CHROME } from "./seasonsChrome.js";
 import { SWARMS_CHROME } from "./swarmsChrome.js";
 import { THEMES_CHROME } from "./themesChrome.js";
+import { TURNING_POINT_CHROME } from "./turningPointChrome.js";
 import { WARS_AND_FRONTS_2_CHROME } from "./warsAndFronts2Chrome.js";
 
 export const THEMES = Object.freeze({
+  turningPoint: { Page: lazy(() => import("./TurningPoint.jsx")), chrome: TURNING_POINT_CHROME },
   aiOverhaul: { Page: lazy(() => import("./AiOverhaul.jsx")), chrome: AI_OVERHAUL_CHROME },
   themes: { Page: lazy(() => import("./Themes.jsx")), chrome: THEMES_CHROME },
   rostra: { Page: lazy(() => import("./Rostra.jsx")), chrome: ROSTRA_CHROME },

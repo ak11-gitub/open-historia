@@ -12,6 +12,7 @@
     "dev:web": "node scripts/seed-web-defaults.mjs && node scripts/stage-map-assets.mjs public --missing-only && vite --mode web",
     "build": "vite build",
     "build:web": "node scripts/seed-web-defaults.mjs && vite build --mode web --outDir dist-web --emptyOutDir && node scripts/stage-map-assets.mjs dist-web",
+    "build:pages": "node scripts/stage-map-assets.mjs public --missing-only && node scripts/presets/export-web-presets.mjs && node scripts/seed-web-defaults.mjs && vite build --mode web --outDir dist-web --emptyOutDir --base \"${PAGES_BASE:-/}\" && node scripts/stage-map-assets.mjs dist-web",
     "build:android": "node scripts/seed-web-defaults.mjs && vite build --mode android --outDir dist-android --emptyOutDir",
     "build:wiki": "node scripts/build-wiki.mjs",
     "wiki:check": "node scripts/check-wiki-freshness.mjs",

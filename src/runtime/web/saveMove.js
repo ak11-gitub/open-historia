@@ -433,7 +433,7 @@ const senderAddress = async (base, storage) => {
   // Only when the site sends this same path back to http: that is what keeps a
   // browser that upgrades http by itself on the http address, and it is the
   // sign that the http address is being served at all.
-  const probe = await fetch("/save-move/", { redirect: "manual", cache: "no-store" });
+  const probe = await fetch(`${import.meta.env?.BASE_URL ?? "/"}save-move/`, { redirect: "manual", cache: "no-store" });
   if (probe.type !== "opaqueredirect") return "";
   return `http://${location.host}/save-move/?back=${encodeURIComponent(base)}`;
 };

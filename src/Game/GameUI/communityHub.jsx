@@ -155,7 +155,7 @@ const searchInputStyle = {
   padding: "0 0.9rem",
 };
 
-const DEFAULT_SCENARIO_COVER = "/scenario-placeholder.webp";
+const DEFAULT_SCENARIO_COVER = `${import.meta.env?.BASE_URL ?? "/"}scenario-placeholder.webp`;
 
 const handleScenarioCoverError = (event) => {
   const image = event.currentTarget;

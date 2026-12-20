@@ -40,6 +40,9 @@ concurrency:
 
 jobs:
   deploy:
+    # openhistoria.com belongs to the upstream project. Forks (Turning Point) deploy
+    # with deploy-pages.yml instead and have no Cloudflare secrets.
+    if: github.repository == 'Open-Historia/open-historia'
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:

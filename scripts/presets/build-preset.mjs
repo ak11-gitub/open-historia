@@ -118,7 +118,12 @@ if (!spec?.id) die("spec must export default with an `id`");
 const catalog = await loadRegionCatalog();
 const index = buildCountryRegionIndex(catalog);
 const validGid1 = new Set(catalog.map((r) => r.GID_1));
-const validGid0 = new Set(index.keys());
+// Countries the region catalog lacks but the seed map draws (small islands and
+// territories: Bermuda, American Samoa, the Aland Islands...) can be granted too.
+const validGid0 = new Set([
+  ...index.keys(),
+  ...JSON.parse(readFileSync(REGIONS_SEED_PATH, "utf8")).features.map((f) => String(f.properties?.gid0 ?? "")).filter(Boolean),
+]);
 
 // ── 1. Validate spec references ───────────────────────────────────────────────
 const polityCodes = new Set(Object.keys(spec.polities ?? {}));

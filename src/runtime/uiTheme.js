@@ -4,11 +4,15 @@ import { useSyncExternalStore } from "react";
 // map ownership, relations, party identities or other semantic indicators.
 export const UI_THEME_STORAGE_KEY = "openhistoria:ui-theme:v1";
 export const DEFAULT_UI_THEME = "default";
+// Turning Point's own look: brass on charcoal, the colours of its logo. A new
+// player starts on it; "Default (Original)" is still one tap away.
+export const BRAND_UI_THEME = "turning-point";
 export const UI_THEME_PRESETS = Object.freeze([
   Object.freeze({ id: "midnight", name: "Midnight Navy", colors: Object.freeze({ background: "#111D2A", surface: "#20364A", accent: "#85CBE6" }) }),
   Object.freeze({ id: "graphite", name: "Graphite", colors: Object.freeze({ background: "#15171B", surface: "#30343B", accent: "#BAC6D2" }) }),
   Object.freeze({ id: "forest", name: "Forest", colors: Object.freeze({ background: "#121E19", surface: "#283C32", accent: "#78C8A1" }) }),
   Object.freeze({ id: "oxblood", name: "Oxblood", colors: Object.freeze({ background: "#21171B", surface: "#3D2830", accent: "#DA929E" }) }),
+  Object.freeze({ id: BRAND_UI_THEME, name: "Turning Point", colors: Object.freeze({ background: "#141416", surface: "#2E2A24", accent: "#D4A64A" }) }),
   Object.freeze({ id: "sepia", name: "Sepia", colors: Object.freeze({ background: "#241F19", surface: "#403528", accent: "#D6B77D" }) }),
 ]);
 
@@ -134,7 +138,7 @@ const storage = () => {
 const readStored = () => {
   try {
     const raw = storage()?.getItem(UI_THEME_STORAGE_KEY);
-    return raw ? normalizeUiTheme(JSON.parse(raw)) : base;
+    return raw ? normalizeUiTheme(JSON.parse(raw)) : normalizeUiTheme({ preset: BRAND_UI_THEME });
   } catch { return base; }
 };
 // Removing inline token overrides restores each panel's own authored colors,

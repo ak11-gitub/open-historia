@@ -183,7 +183,7 @@ const buildBaseLayer = (customBackground) => {
   // No network at all: the game's bundled relief (public/offline-relief), dimmed
   // toward the dark canvas, instead of tile requests that can only fail.
   if (!isBrowserOnline()) {
-    return new TileLayer({ source: new XYZ({ url: "/offline-relief/{z}/{y}/{x}.jpg", maxZoom: 3, wrapX: false }), opacity: 0.4 });
+    return new TileLayer({ source: new XYZ({ url: `${import.meta.env?.BASE_URL ?? "/"}offline-relief/{z}/{y}/{x}.jpg`, maxZoom: 3, wrapX: false }), opacity: 0.4 });
   }
   return new TileLayer({ source: new XYZ({ url: ESRI_OCEAN_TILES, maxZoom: 13, wrapX: false }), opacity: 0.6 });
 };
@@ -250,7 +250,7 @@ const CountryPickerMap = ({
   }, [colors]);
   useEffect(() => {
     let cancelled = false;
-    fetch("/assets/colors.json")
+    fetch(`${import.meta.env?.BASE_URL ?? "/"}assets/colors.json`)
       .then((r) => r.json())
       .then((data) => {
         if (!cancelled && data && typeof data === "object") {

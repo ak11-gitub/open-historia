@@ -2248,6 +2248,43 @@ const syncBuiltInScenarioFromSeed = async () => {
   console.info(`[built-in scenario] Modern Day updated to ${BUILT_IN_MAP}`);
 };
 
+// Built-in historical scenarios (scripts/presets/export-web-presets.mjs writes
+// presets/index.json and one scenario bundle per preset into the web build). Each
+// is imported once, like a scenario file the player opened, and recorded by its
+// preset id and revision so it is never added twice, and a player who deletes one
+// does not get it back. A build without the folder (the desktop) has nothing to add.
+const BUILT_IN_PRESETS_KEY = "builtInPresets";
+let _presetSeeding = null;
+const seedBuiltInPresets = () => (_presetSeeding ??= (async () => {
+  if (typeof fetch !== "function") return;
+  const base = import.meta.env?.BASE_URL || "/";
+  let list;
+  try {
+    const response = await fetch(`${base}presets/index.json`, { cache: "no-cache" });
+    if (!response.ok) return;
+    list = (await response.json())?.presets;
+  } catch {
+    return;
+  }
+  if (!Array.isArray(list)) return;
+  const done = { ...(await kvGet(BUILT_IN_PRESETS_KEY, {})) };
+  for (const entry of list) {
+    const id = typeof entry?.id === "string" ? entry.id : "";
+    const revision = Number(entry?.revision) || 1;
+    if (!id || /[^a-z0-9-]/.test(id) || (done[id] ?? 0) >= revision) continue;
+    const response = await fetch(`${base}presets/${id}.json`);
+    if (!response.ok) continue;
+    const bundle = await response.json();
+    const selected = (await getScenarioManifest()).selectedScenarioId;
+    await importScenarioBundle(bundle);
+    // An import selects what it added; a scenario arriving in the background must
+    // not change what the player had chosen.
+    if (selected) await setSelectedScenario(selected);
+    done[id] = revision;
+    await kvPut(BUILT_IN_PRESETS_KEY, done);
+  }
+})().finally(() => { _presetSeeding = null; }));
+
 export const ensureSeeded = async () => {
   if (!(await kvGet("seeded", false))) {
     if (!(await getScenario(DEFAULT_SCENARIO_ID))) {
@@ -2259,6 +2296,9 @@ export const ensureSeeded = async () => {
     await kvPut("seeded", true);
   }
   await syncBuiltInScenarioFromSeed();
+  // The historical scenarios that ship with the website arrive in the background,
+  // so the first launch is not held up by their maps.
+  seedBuiltInPresets().catch((error) => console.warn("Adding the built-in historical scenarios failed:", error));
   // What was deleted more than a week ago, or before the last five, goes for good.
   try { await purgeTrash(); } catch { /* tried again on the next listing */ }
 };

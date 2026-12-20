@@ -181,7 +181,7 @@ const scenarioUpdates = createWorkInProgress();
 // fullscreen, a home-screen app); the inset is 0 everywhere else.
 const TOP_BAR_OFFSET = `calc(0.5rem + ${SAFE_TOP})`;
 
-const DEFAULT_SCENARIO_COVER = "/scenario-placeholder.webp";
+const DEFAULT_SCENARIO_COVER = `${import.meta.env?.BASE_URL ?? "/"}scenario-placeholder.webp`;
 
 // The flat tint over a card's cover picture, so its text reads on any picture
 // (an inset shadow, which lies over the picture). The Accent, the colour its
@@ -435,14 +435,14 @@ const MenuRail = ({ activeTab, onTab, onOpenSettings, onOpenHistory }) => (
       className="oh-tap"
       onClick={onOpenHistory}
       style={{ alignItems: "center", background: "none", border: "none", color: "inherit", cursor: "pointer", display: "flex", flexDirection: "column", flexShrink: 0, gap: "0.45rem", padding: 0 }}
-      title="Update history: every update to Open Historia"
+      title="Update history: every update to Turning Point"
       type="button"
     >
       <div style={{ alignItems: "center", background: "rgba(255,255,255,0.06)", border: "1px solid rgba(255,255,255,0.08)", borderRadius: "999px", display: "flex", height: "3.15rem", justifyContent: "center", overflow: "hidden", width: "3.15rem" }}>
-        <img alt="" src="/logo.png" style={{ height: "2.05rem", width: "2.05rem" }} />
+        <img alt="" src={`${import.meta.env?.BASE_URL ?? "/"}logo.png`} style={{ height: "2.05rem", width: "2.05rem" }} />
       </div>
       <div style={{ color: "#fff", fontSize: "0.8rem", fontWeight: 800, letterSpacing: "-0.01em", lineHeight: 1.15, textAlign: "center" }}>
-        Open Historia
+        Turning Point
       </div>
     </button>
     <div style={{ flex: 1, minHeight: "0.6rem" }} />
@@ -4725,9 +4725,9 @@ const LibraryTopBar = ({ onOpenSettings }) => {
               padding: "0 0.75rem",
             }}
           >
-            <img alt="Open Historia" src="/logo.png" style={{ borderRadius: "7px", flexShrink: 0, height: "1.85rem", width: "1.85rem" }} />
+            <img alt="Turning Point" src={`${import.meta.env?.BASE_URL ?? "/"}logo.png`} style={{ borderRadius: "7px", flexShrink: 0, height: "1.85rem", width: "1.85rem" }} />
             <div style={{ minWidth: 0, lineHeight: 1.15 }}>
-              <div style={{ color: "rgba(255,255,255,0.94)", fontSize: "0.72rem", fontWeight: 850 }}>Open Historia</div>
+              <div style={{ color: "rgba(255,255,255,0.94)", fontSize: "0.72rem", fontWeight: 850 }}>Turning Point</div>
               <div style={{ color: "rgba(226,226,229,0.42)", fontSize: "0.6rem", marginTop: "0.12rem", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{summaryText}</div>
             </div>
           </div>
@@ -5325,8 +5325,8 @@ const LibraryTopBar = ({ onOpenSettings }) => {
                 }}
               >
                 {/* On a phone too, the mark opens the history of the game's updates. */}
-                <button aria-label="Update history" className="oh-tap" onClick={() => setHistoryOpen(true)} style={{ background: "none", border: "none", cursor: "pointer", flexShrink: 0, padding: "0 0.25rem 0 0" }} title="Update history: every update to Open Historia" type="button">
-                  <img alt="" src="/logo.png" style={{ display: "block", height: "1.85rem", width: "1.85rem" }} />
+                <button aria-label="Update history" className="oh-tap" onClick={() => setHistoryOpen(true)} style={{ background: "none", border: "none", cursor: "pointer", flexShrink: 0, padding: "0 0.25rem 0 0" }} title="Update history: every update to Turning Point" type="button">
+                  <img alt="" src={`${import.meta.env?.BASE_URL ?? "/"}logo.png`} style={{ display: "block", height: "1.85rem", width: "1.85rem" }} />
                 </button>
                 {MENU_TABS.map((tab) => (
                   <button
@@ -5424,7 +5424,7 @@ const LibraryTopBar = ({ onOpenSettings }) => {
               <>
               {loaded && visibleGames.length === 0 && archivedGames.length === 0 ? (
                 <div style={{ alignItems: "center", display: "flex", flexDirection: "column", justifyContent: "center", minHeight: "60vh", textAlign: "center" }}>
-                  <img alt="" src="/logo.png" style={{ height: "5rem", marginBottom: "1.2rem", opacity: 0.9, width: "5rem" }} />
+                  <img alt="" src={`${import.meta.env?.BASE_URL ?? "/"}logo.png`} style={{ height: "5rem", marginBottom: "1.2rem", opacity: 0.9, width: "5rem" }} />
                   <div style={{ fontSize: "1.5rem", fontWeight: 800, letterSpacing: "-0.02em" }}>No games yet</div>
                   <div style={{ color: "rgba(255,255,255,0.55)", fontSize: "0.95rem", lineHeight: 1.6, margin: "0.6rem 0 1.6rem", maxWidth: "26rem" }}>
                     Start a new game from one of your scenarios, or grab new scenarios from the community first.

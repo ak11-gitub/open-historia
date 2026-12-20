@@ -27,7 +27,7 @@ export const VISIT_GATE_FILE = "consent.js";
 // How a page knows the gate is already on it.
 export const VISIT_GATE_MARK = "data-oh-consent";
 // Where the gate's "Privacy policy" link goes: the page every build serves at its root.
-export const VISIT_PRIVACY_URL = "/privacy/";
+export const VISIT_PRIVACY_URL = `${import.meta.env?.BASE_URL ?? "/"}privacy/`;
 
 export const VISIT_TAGS = Object.freeze({
   website: "website",
