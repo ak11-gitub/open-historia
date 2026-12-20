@@ -104,6 +104,7 @@ import {
   openSuggestionsOf,
 } from "./ScenarioSuggestions.jsx";
 import { CommunitySkeleton, MenuCardSkeletons } from "./menuSkeleton.jsx";
+import { NATION_CARD_WIDTH_REM } from "./other.jsx";
 
 const UNIT_TYPE_LABELS = {
   infantry: "Infantry",
@@ -4711,42 +4712,46 @@ const LibraryTopBar = ({ onOpenSettings }) => {
           Below the settings menu and date widget (z 9998/9999) so opening
           either covers it instead of the other way around, and below the
           desktop advisor drawer (9997) so a wide drawer covers it too. */}
+      {/* In-game, desktop: one bar across the top. Its strip is drawn here, under
+          everything on it: the ☰ settings button, the nation card with the
+          player's flag and who rules them (other.jsx), Exit Game, and the date
+          widget at the right (time.jsx). The strip takes no clicks, so the map
+          below it still pans. */}
       {!menuOpen && !isMobile && (
         <div
+          aria-hidden="true"
+          data-oh-top-strip=""
+          style={{
+            background: "rgba(16,15,13,0.78)",
+            borderBottom: "1px solid rgba(201,162,92,0.38)",
+            boxShadow: "0 6px 18px rgba(0,0,0,0.28)",
+            height: `calc(4.5rem + ${SAFE_TOP})`,
+            left: 0,
+            pointerEvents: "none",
+            position: "fixed",
+            right: 0,
+            top: 0,
+            zIndex: 9990,
+          }}
+        />
+      )}
+      {!menuOpen && !isMobile && (
+        <div
+          title={summaryText}
           style={{
             alignItems: "center",
             display: "flex",
             fontFamily: "sans-serif",
             gap: "0.45rem",
-            left: `calc(3.8rem + ${SAFE_LEFT})`,
+            // Past the nation card (other.jsx), when there is a country to show.
+            left: activeGame?.country
+              ? `calc(${3.8 + NATION_CARD_WIDTH_REM + 0.45}rem + ${SAFE_LEFT})`
+              : `calc(3.8rem + ${SAFE_LEFT})`,
             position: "fixed",
             top: TOP_BAR_OFFSET,
             zIndex: 9996,
           }}
         >
-          <div
-            style={{
-              ...surfaceStyle,
-              alignItems: "center",
-              borderRadius: "12px",
-              boxSizing: "border-box",
-              color: "rgba(255,255,255,0.72)",
-              display: "flex",
-              gap: "0.55rem",
-              height: "2.85rem",
-              // Shrinks to nothing before it can reach under the date widget
-              // on narrow desktop windows (the widget owns the top right).
-              maxWidth: "min(34rem, max(0rem, calc(100vw - 44rem)))",
-              overflow: "hidden",
-              padding: "0 0.75rem",
-            }}
-          >
-            <img alt="Turning Point" src={`${import.meta.env?.BASE_URL ?? "/"}logo.png`} style={{ borderRadius: "7px", flexShrink: 0, height: "1.85rem", width: "1.85rem" }} />
-            <div style={{ minWidth: 0, lineHeight: 1.15 }}>
-              <div style={{ color: "rgba(255,255,255,0.94)", fontSize: "0.72rem", fontWeight: 850 }}>Turning Point</div>
-              <div style={{ color: "rgba(226,226,229,0.42)", fontSize: "0.6rem", marginTop: "0.12rem", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{summaryText}</div>
-            </div>
-          </div>
           <button
             onClick={exitToMenu}
             title="Leave this game and return to the main menu"

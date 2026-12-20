@@ -3,7 +3,7 @@ import React, { memo, useEffect, useState } from "react";
 import { JSON_URLS, getNationFlags } from "../../runtime/assets.js";
 import { isPolityLandless, readWorldState } from "../../runtime/gameState.js";
 import { useIsMobile } from "../../runtime/useIsMobile.js";
-import { SAFE_BOTTOM } from "../../runtime/mobileUi.js";
+import { SAFE_LEFT, SAFE_TOP } from "../../runtime/mobileUi.js";
 import { useCountryDisplayName } from "../../runtime/polityNames.js";
 import { bundledFlagUrl, flagEmojiFromGid, flagImageUrlFromGid } from "../../runtime/countryFlags.js";
 import { resolveChosenPolityFlag, resolvePolityFlag } from "../../runtime/polityFlags.js";
@@ -50,10 +50,20 @@ const FallbackBadge = ({ label }) => (
     </div>
 );
 
-// dockStyle places the standalone badge beside the advisor drawer (main.jsx).
-const DEFAULT_DOCK_STYLE = { right: "0.5rem" };
+// The nation card: the left end of the top bar, between the ☰ settings button
+// and Exit Game (libraryBar.jsx NATION_CARD_WIDTH leaves it this room). It shows
+// whose country this is, and for a colony, dominion or puppet state, who rules it.
+export const NATION_CARD_WIDTH_REM = 17;
+const SUBJECT_LINES = { protectorate: "Colony of", satellite: "Puppet of", client: "Answers to" };
 
-const Other = memo(function Other({ dockStyle = DEFAULT_DOCK_STYLE, active = false, onToggle = null }) {
+// The live overlord of `country`, from the world's puppet rows (runtime/puppets.js).
+const overlordOf = (world, country, displayName) => {
+    const rows = Array.isArray(world?.puppets) ? world.puppets : [];
+    const names = new Set([country, displayName].filter(Boolean).map((name) => String(name).toLocaleLowerCase()));
+    return rows.find((row) => (row?.status || "active") === "active" && names.has(String(row?.puppet || "").toLocaleLowerCase())) || null;
+};
+
+const Other = memo(function Other({ active = false, onToggle = null }) {
     const { activeGame } = useLibraryState();
     const activeGameId = String(activeGame?.id || "");
     const activeGameCountry = String(activeGame?.country || "").trim();
@@ -146,6 +156,7 @@ const Other = memo(function Other({ dockStyle = DEFAULT_DOCK_STYLE, active = fal
     // Hidden on phones, where it would cover the date: there the country name
     // in the date widget opens the drawer (time.jsx).
     if (isMobile || !country) return null;
+    const overlord = overlordOf(worldState, country, displayName);
 
     // Landless → only a flag chosen for the polity (a new faction's or group's),
     // never the code-derived country flag; without one, fall through to the
@@ -168,38 +179,52 @@ const Other = memo(function Other({ dockStyle = DEFAULT_DOCK_STYLE, active = fal
         onClick={onToggle}
         style={{
             ...baseStyle,
-            ...dockStyle,
-            // Above the advisor's button, which stands above the map switch.
-            bottom: `calc(7.25rem + ${SAFE_BOTTOM})`,
-            // Rides beside the advisor drawer, so a wide drawer carries it over
-            // the Actions/Projects/chat panels (9998); an open panel stays on top.
-            zIndex: 9997,
-            height: "4rem",
-            width: "4rem",
-            padding: "0.48rem",
+            top: `calc(0.5rem + ${SAFE_TOP})`,
+            left: `calc(3.8rem + ${SAFE_LEFT})`,
+            // With the rest of the top bar's left end (libraryBar.jsx, 9996).
+            zIndex: 9996,
+            height: "2.85rem",
+            width: `${NATION_CARD_WIDTH_REM}rem`,
+            borderRadius: "12px",
+            gap: "0.6rem",
+            justifyContent: "flex-start",
+            padding: "0 0.75rem 0 0.4rem",
             boxSizing: "border-box",
             overflow: "hidden",
             cursor: "pointer",
             appearance: "none",
+            textAlign: "left",
             background: active
                 ? "var(--oh-ui-glass-active, rgba(75,143,251,0.17))"
                 : "var(--oh-ui-glass-pill, rgba(35,35,39,0.53))",
             borderColor: active ? "var(--oh-ui-glass-active-line, var(--oh-hud-border))" : "var(--oh-hud-border)",
-            transition: `${dockStyle.transition || ""}${dockStyle.transition ? ", " : ""}background 0.15s ease`,
+            transition: "background 0.15s ease",
         }}
         >
+        <span style={{ alignItems: "center", display: "flex", flexShrink: 0, height: "2.05rem", justifyContent: "center", width: "3.05rem" }}>
         {flagUrl && !imageFailed ? (
             <img
             src={bundledFlagUrl(flagUrl)}
-            alt={displayName}
+            alt=""
             onError={() => setImageFailed(true)}
-            style={{ borderRadius: "5px", boxShadow: "0 0 0 1px rgba(255,255,255,0.16)", height: "100%", objectFit: "cover", width: "100%" }}
+            style={{ borderRadius: "4px", boxShadow: "0 0 0 1px rgba(255,255,255,0.16)", height: "100%", objectFit: "cover", width: "100%" }}
             />
         ) : flagEmoji ? (
             <span style={{ fontSize: "1.35rem", lineHeight: 1 }}>{flagEmoji}</span>
         ) : (
             <FallbackBadge label={displayName} />
         )}
+        </span>
+        <span style={{ display: "flex", flexDirection: "column", lineHeight: 1.15, minWidth: 0 }}>
+            <span style={{ fontSize: "0.86rem", fontWeight: 800, letterSpacing: "0.01em", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{displayName}</span>
+            <span style={{ color: "rgba(226,226,229,0.6)", fontSize: "0.64rem", fontWeight: 600, marginTop: "0.12rem", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
+                {overlord ? (
+                    <><span>{SUBJECT_LINES[overlord.kind] || SUBJECT_LINES.client}</span> <span>{overlord.overlord}</span></>
+                ) : (
+                    <span>Your country</span>
+                )}
+            </span>
+        </span>
         </button>
     );
 });

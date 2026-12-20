@@ -21,8 +21,9 @@ test("standalone player flag opens an independent country drawer", () => {
   assert.match(main, /isCountryOpen/);
   assert.match(main, /LazyCountryPanel/);
   assert.match(main, /setIsAdvisorOpen\(false\);\s*setIsCountryOpen/);
-  assert.match(other, /height: "4rem"/);
-  assert.match(other, /width: "4rem"/);
+  // The flag sits in the nation card at the left end of the top bar.
+  assert.match(other, /NATION_CARD_WIDTH_REM/);
+  assert.match(other, /top: `calc\(0\.5rem \+ \$\{SAFE_TOP\}\)`/);
   assert.match(other, /Open .* country panel/);
   assert.match(panel, /<StatsPane active=\{open\}/);
   assert.match(panel, />Country</);

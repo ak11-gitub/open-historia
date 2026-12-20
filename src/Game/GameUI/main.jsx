@@ -834,7 +834,6 @@ const Main = ({
             />
             <MapModeSelector dockStyle={advisorDockStyle} />
             <Other
-              dockStyle={advisorDockStyle}
               active={isCountryOpen}
               onToggle={toggleCountry}
             />
