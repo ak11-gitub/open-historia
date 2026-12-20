@@ -35,7 +35,7 @@ const download = async (title, file) => {
   const source = `https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(title.replace(/ /g, "_"))}`;
   for (let attempt = 0; attempt < 4; attempt += 1) {
     const response = await fetch(source, { headers: { "User-Agent": USER_AGENT }, signal: AbortSignal.timeout(60000) });
-    if (response.status === 429) { await sleep(15000 * (attempt + 1)); continue; }
+    if (response.status === 429) { if (attempt < 3) await sleep(15000 * (attempt + 1)); continue; }
     if (!response.ok) throw new Error(`${title}: HTTP ${response.status}`);
     writeFileSync(file, Buffer.from(await response.arrayBuffer()));
     return;
@@ -45,10 +45,11 @@ const download = async (title, file) => {
 
 const pending = Object.entries(SOURCES).filter(([key]) => all || !existsSync(path.join(FLAGS_DIR, `${key}.png`)));
 // Through require, so a Playwright installed globally (NODE_PATH) is found too.
+let failed = 0;
+try {
 const { chromium } = createRequire(import.meta.url)("playwright");
 const browser = await chromium.launch();
 const page = await browser.newPage({ deviceScaleFactor: 1 });
-let failed = 0;
 for (const [key, { title }] of pending) {
   const svgFile = path.join(svgDir, `${key}.svg`);
   try {
@@ -75,5 +76,7 @@ for (const [key, { title }] of pending) {
   }
 }
 await browser.close();
-if (!svgDirArg) rmSync(svgDir, { recursive: true, force: true });
+} finally {
+  if (!svgDirArg) rmSync(svgDir, { recursive: true, force: true });
+}
 if (failed) process.exit(1);
