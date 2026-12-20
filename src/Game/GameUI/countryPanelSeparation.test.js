@@ -22,7 +22,9 @@ test("standalone player flag opens an independent country drawer", () => {
   assert.match(main, /LazyCountryPanel/);
   assert.match(main, /setIsAdvisorOpen\(false\);\s*setIsCountryOpen/);
   // The flag sits in the nation card at the left end of the top bar.
-  assert.match(other, /NATION_CARD_WIDTH_REM/);
+  assert.match(other, /export const NATION_CARD_WIDTH_REM = 17;/);
+  assert.match(other, /width: `\$\{NATION_CARD_WIDTH_REM\}rem`/);
+  assert.match(other, /height: "2\.85rem"/);
   assert.match(other, /top: `calc\(0\.5rem \+ \$\{SAFE_TOP\}\)`/);
   assert.match(other, /Open .* country panel/);
   assert.match(panel, /<StatsPane active=\{open\}/);

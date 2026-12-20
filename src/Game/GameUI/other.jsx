@@ -153,10 +153,13 @@ const Other = memo(function Other({ active = false, onToggle = null }) {
         setImageFailed(false);
     }, [country]);
 
+    // Who rules the player, by its full name: a row may name a polity by its key.
+    const overlord = overlordOf(worldState, country, displayName);
+    const overlordName = useCountryDisplayName(overlord?.overlord || "");
+
     // Hidden on phones, where it would cover the date: there the country name
     // in the date widget opens the drawer (time.jsx).
     if (isMobile || !country) return null;
-    const overlord = overlordOf(worldState, country, displayName);
 
     // Landless → only a flag chosen for the polity (a new faction's or group's),
     // never the code-derived country flag; without one, fall through to the
@@ -219,7 +222,7 @@ const Other = memo(function Other({ active = false, onToggle = null }) {
             <span style={{ fontSize: "0.86rem", fontWeight: 800, letterSpacing: "0.01em", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{displayName}</span>
             <span style={{ color: "rgba(226,226,229,0.6)", fontSize: "0.64rem", fontWeight: 600, marginTop: "0.12rem", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
                 {overlord ? (
-                    <><span>{SUBJECT_LINES[overlord.kind] || SUBJECT_LINES.client}</span> <span>{overlord.overlord}</span></>
+                    <><span>{SUBJECT_LINES[overlord.kind] || SUBJECT_LINES.client}</span> <span>{overlordName || overlord.overlord}</span></>
                 ) : (
                     <span>Your country</span>
                 )}
