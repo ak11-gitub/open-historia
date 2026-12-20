@@ -70,6 +70,8 @@ export default {
     ROU: { name: "Romania", color: "#c08a3a", aliases: ["Kingdom of Romania"] },
     CHI: { name: "Republic of China", color: "#4a6db5", aliases: ["China", "Nationalist China", "Kuomintang"] },
     MON: { name: "Mongolian People's Republic", color: "#a85454", aliases: ["Mongolia", "Outer Mongolia"] },
+    TIB: { name: "Tibet", color: "#b07a4a", aliases: ["Ganden Phodrang"] },
+    TUV: { name: "Tuvan People's Republic", color: "#8a6a5a", aliases: ["Tannu Tuva", "Tuva"] },
     DAN: { name: "Denmark", color: "#8a5f6d", aliases: ["Kingdom of Denmark"] },
   },
 
@@ -88,14 +90,14 @@ export default {
     // — Italian Empire: Libya, Italian East Africa (Ethiopia/Eritrea/Somaliland), Albania (occ. Apr 1939).
     ITA: ["ITA", "LBY", "ETH", "ERI", "SOM", "ALB"],
     // — Empire of Japan: Korea, Taiwan, and the South Seas (Pacific) Mandate.
-    JAP: ["JPN", "KOR", "TWN", "MNP", "PLW", "MHL", "FSM"],
+    JAP: ["JPN", "KOR", "PRK", "TWN", "MNP", "PLW", "MHL", "FSM"],
     // — Soviet Union (1939 republics; Baltics & Bessarabia NOT yet annexed).
     SOV: ["RUS", "UKR", "BLR", "KAZ", "GEO", "ARM", "AZE", "UZB", "TKM", "TJK", "KGZ"],
     // — British Empire: dominions + colonies + mandates + Gulf protectorates
     //   (Éire is neutral, left out; Egypt, Iraq and Nepal are treaty-bound but
     //   independent and keep their own governments).
     GBR: [
-      "GBR", "IND", "PAK", "BGD", "MMR", "LKA",
+      "GBR", "IND", "PAK", "BGD", "MMR", "LKA", "SSD", "ZNC", "XAD",
       "CAN", "AUS", "NZL", "ZAF", "NAM",
       "NGA", "GHA", "KEN", "UGA", "TZA", "ZMB", "ZWE", "MWI", "BWA", "LSO", "SWZ", "SDN", "SLE", "GMB",
       "GUY", "BLZ", "JAM", "TTO", "BHS", "BRB", "ATG", "DMA", "GRD", "KNA", "LCA", "CYM", "VGB", "TCA",
@@ -137,6 +139,20 @@ export default {
 
   // Region-level exceptions (applied after, so they win).
   regionAssignments: {
+    // The disputed Himalayan districts the modern map draws apart (Kashmir,
+    // Gilgit, the Indian and Pakistani Kashmir lines, Arunachal): British India
+    // and its princely state of Jammu and Kashmir in this year, not the modern
+    // owners they otherwise kept.
+    "Z01.14_1": "GBR", "Z06.6_1": "GBR", "Z06.1_1": "GBR", "Z04.13_1": "GBR", "Z09.13_1": "GBR",
+    "Z05.35_1": "GBR", "Z09.35_1": "GBR", "Z07.3_1": "GBR",
+    // Aksai Chin and the other Chinese-held strips: Xinjiang is Chinese.
+    "Z02.28_1": "CHI", "Z03.28_1": "CHI",
+    // The strips of Tibet the modern map draws apart go with Tibet.
+    "Z03.29_1": "TIB", "Z08.29_1": "TIB",
+    // Tibet, de facto independent from 1913 to 1950.
+    "CHN.29_1": "TIB",
+    // The Tuvan People's Republic, a Soviet satellite but formally independent until 1944.
+    "RUS.71_1": "TUV",
     "LTU.3_1": "GER",   // Memelland (Klaipeda), annexed March 1939
     "CHN.HKG": "GBR",   // Hong Kong, British colony
     // Manchukuo — Japanese puppet state in northeast China (the three Manchurian provinces).
@@ -304,6 +320,19 @@ export default {
     ["Wellington", "Wellington", 1, 158000],
     ["Auckland", "Auckland", 1, 221000],
   ],
+
+  // Each country's flag as it was in this year (scripts/presets/flags/, sources
+  // in SOURCES.json): every era polity, and the countries that kept their modern
+  // owner but flew another flag then. The rest fly the flag they fly today.
+  flags: {
+    GER: "germany-1935", SIA: "thailand", SVK: "slovakia-1939", ITA: "italy-kingdom", JAP: "japan",
+    MAN: "manchukuo", SOV: "soviet-1936", ESP: "spain-1938", USA: "usa-48", YUG: "yugoslavia-kingdom",
+    ROU: "romania-kingdom", CHI: "roc", MON: "mongolia-1930", TIB: "tibet", TUV: "tuva-1933", DAN: "denmark",
+    Afghanistan: "afghanistan-1931", Egypt: "egypt-kingdom", Greece: "greece-land", Iran: "iran-1925",
+    Iraq: "iraq-1924", "Saudi Arabia": "saudi-1938", Yemen: "yemen-mutawakkilite", Oman: "oman-red",
+    Brazil: "brazil-1889", Mexico: "mexico-1934", Venezuela: "venezuela-1930", Bulgaria: "bulgaria-kingdom",
+    Poland: "poland", Lithuania: "lithuania",
+  },
 
   simulationRules:
     "It is 1 September 1939. Germany has just invaded Poland; Britain and France will " +

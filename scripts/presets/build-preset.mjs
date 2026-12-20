@@ -9,7 +9,7 @@
 // createScenario + updateScenario would produce, and additionally writes
 // colors.json (which the runtime needs for map fill but which the API can't set).
 
-import { readFileSync, writeFileSync, mkdirSync, existsSync, copyFileSync } from "fs";
+import { readFileSync, writeFileSync, mkdirSync, existsSync, copyFileSync, rmSync } from "fs";
 import path from "path";
 import { fileURLToPath, pathToFileURL } from "url";
 import { loadRegionCatalog, buildCountryRegionIndex } from "./lib/regionCatalog.mjs";
@@ -117,7 +117,11 @@ if (!spec?.id) die("spec must export default with an `id`");
 
 const catalog = await loadRegionCatalog();
 const index = buildCountryRegionIndex(catalog);
-const validGid1 = new Set(catalog.map((r) => r.GID_1));
+// Regions the seed map draws but the catalog lacks (Macau) can be granted too.
+const validGid1 = new Set([
+  ...catalog.map((r) => r.GID_1),
+  ...JSON.parse(readFileSync(REGIONS_SEED_PATH, "utf8")).features.map((f) => String(f.properties?.id ?? "")).filter(Boolean),
+]);
 // Countries the region catalog lacks but the seed map draws (small islands and
 // territories: Bermuda, American Samoa, the Aland Islands...) can be granted too.
 const validGid0 = new Set([
@@ -263,6 +267,27 @@ world.ownerCodes = [...new Set(regionFeatures.map((f) => f.properties.owner).fil
 // Built name-keyed, so mark it migrated: otherwise the store runs the migrator
 // over a freshly-generated preset on first read.
 world.ownerSchema = OWNER_SCHEMA;
+// Keyed by the owner's name, which is what the game's flag lookup reads first
+// (runtime/polityFlags.js), so an era flag wins over the modern stock flag.
+// Checked before anything is written, so a bad flag leaves no half-built scenario.
+let flags = null;
+if (spec.flags && typeof spec.flags === "object") {
+  const FLAGS_DIR = path.join(PROJECT_ROOT, "scripts", "presets", "flags");
+  const owners = new Set(world.ownerCodes);
+  flags = {};
+  const flagErrors = [];
+  for (const [ref, key] of Object.entries(spec.flags)) {
+    const owner = spec.polities?.[ref] ? polityName(ref) : COUNTRY_NAMES[ref] || ref;
+    if (!owners.has(owner)) flagErrors.push(`flags: "${ref}" is not a country on this map (use a polity code, a country code or the owner's name)`);
+    const file = path.join(FLAGS_DIR, `${key}.png`);
+    if (!existsSync(file)) { flagErrors.push(`flags: no flag image "${key}" (run fetch-historical-flags.mjs)`); continue; }
+    flags[owner] = `data:image/png;base64,${readFileSync(file).toString("base64")}`;
+  }
+  if (flagErrors.length) {
+    console.error(`[build-preset] ERROR: spec flag validation failed:\n  - ${flagErrors.join("\n  - ")}`);
+    process.exit(1);
+  }
+}
 writeJson(path.join(scenarioDir, "world.json"), world);
 
 // Guarantee a color for every owner in the map (curated where known, else a
@@ -278,6 +303,14 @@ for (const feature of regionFeatures) {
   if (owner && !colors[owner]) colors[owner] = codeToColor(gid0 || owner);
 }
 writeJson(path.join(scenarioDir, "colors.json"), colors);
+
+// ── flags.json: each country's flag as it was in this year ────────────────────
+// spec.flags maps a polity code, or the name of a country that kept its modern
+// owner, to a historical flag in scripts/presets/flags/<key>.png (fetched from
+// Wikimedia Commons by fetch-historical-flags.mjs; sources in SOURCES.json).
+// A spec that dropped its flags drops the file too, or a rebuild would keep them.
+if (flags) writeJson(path.join(scenarioDir, "flags.json"), flags);
+else rmSync(path.join(scenarioDir, "flags.json"), { force: true });
 writeFileSync(
   path.join(scenarioDir, "regions.geojson"),
   JSON.stringify({ type: "FeatureCollection", features: regionFeatures }),

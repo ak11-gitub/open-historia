@@ -71,6 +71,8 @@ const worldKind = (resolved) => {
 // What the records and the map say outranks what real history had, and in a war above all.
 export const WARS_FOLLOW_THE_RECORD = "Where this game's records or its map differ from real history, they are what is true, and its wars most of all: a war is fought where the map and the battlefields' accounts put it, real history's campaigns of these dates happen only where they put the fighting, and a side whose capital or heartland its enemy holds is losing, whatever real history says.";
 
+export const PRESENT_DAY_START = "This game began on the real date the player started it, so its world is the real one of that day: the leaders in office, the wars being fought and the ground each side holds, the ceasefires, alliances, sanctions, elections due and the state of the economy, as far as you know them. The map draws internationally recognised borders; where a war or an occupation has moved the real line of control, the line of control is what is true on the ground. From that day on, nothing has happened yet: simulate forward from what was really scheduled or under way.";
+
 export const buildRealHistoryDirective = ({
   world = {},
   game = {},
@@ -103,6 +105,9 @@ export const buildRealHistoryDirective = ({
     default:
       lines.push(`${began} Real history up to that date is this world's past, and from then on it stays the default for everything the game has not changed: the real events of this period happen, with their real people, places, dates and numbers, unless something in this game has changed their causes. What the game has changed so far is in the event history, the records and the map.`.trim());
   }
+  // A Modern Day game starts on the real date the player began it (server/startsToday.js), on a
+  // map that draws only recognised borders. Its world is the real one of that day.
+  if (game?.startsToday === true && worldKind(resolved) === "historical") lines.push(PRESENT_DAY_START);
   // Wars most of all: a player crushing Germany from Berlin was told of Operation Typhoon and the Siege of Leningrad
   // (2026-11-10). Where the records and the map have parted from real history, they are what happened.
   if (worldKind(resolved) !== "fictional") lines.push(WARS_FOLLOW_THE_RECORD);

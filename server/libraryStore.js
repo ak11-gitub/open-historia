@@ -38,6 +38,7 @@ import {
   normalizeMissingBasemap,
   pickHubProvenance,
 } from "./hubProvenance.js";
+import { applyStartsToday } from "./startsToday.js";
 import { planRestorePointSlots, publicRestorePointIndex } from "./restorePoints.js";
 import { scenarioMusicField } from "./scenarioMusic.js";
 import { scenarioLanguagePack, scenarioLanguagesField, withoutScenarioLanguages } from "./scenarioLanguages.js";
@@ -1332,6 +1333,19 @@ const seedScenarioJsonFilesFromScenario = (scenarioId, sourceScenarioId) => {
   copyScenarioOptionalAssets(scenarioId, sourceScenarioId);
 };
 
+// A new game of a scenario that starts today (Modern Day) begins on the
+// player's own date (startsToday.js).
+const startGameTodayIfScenarioDoes = (gameId, scenarioId, scenarioGame) => {
+  const gamePath = getGameJsonPath(gameId, "game");
+  const game = readJsonFile(gamePath, {});
+  const next = applyStartsToday(game, {
+    scenarioGame,
+    baseGame: readDefaultScenarioJsonAsset("game"),
+    builtIn: scenarioId === DEFAULT_SCENARIO_ID,
+  });
+  if (JSON.stringify(next) !== JSON.stringify(game)) writeJsonFile(gamePath, next);
+};
+
 const seedGameJsonFilesFromScenario = (gameId, scenarioId) => {
   const scenarioSnapshot = {
     actions: readJsonFile(getScenarioJsonPath(scenarioId, "actions"), []),
@@ -1352,6 +1366,7 @@ const seedGameJsonFilesFromScenario = (gameId, scenarioId) => {
       );
     }
     copyScenarioOptionalJsonAssetsToGame(gameId, scenarioId);
+    startGameTodayIfScenarioDoes(gameId, scenarioId, scenarioSnapshot.game);
     return;
   }
 
@@ -1393,6 +1408,7 @@ const seedGameJsonFilesFromScenario = (gameId, scenarioId) => {
                 }),
   );
   copyScenarioOptionalJsonAssetsToGame(gameId, scenarioId);
+  startGameTodayIfScenarioDoes(gameId, scenarioId, scenarioSnapshot.game);
 };
 
 const seedGameJsonFilesFromGame = (gameId, sourceGameId) => {

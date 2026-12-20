@@ -17,6 +17,8 @@ import {
 import FALLBACK_COLORS from "./generated/fallbackColors.js";
 import { builtInMap as BUILT_IN_MAP, builtInRevision as BUILT_IN_REVISION, earlierMaps as EARLIER_BUILT_IN_MAPS, regionsUrl as BUILT_IN_REGIONS_URL } from "./generated/defaultScenarioMeta.js";
 import { worldFileUrl } from "../worldFiles.js";
+// Modern Day starts on the player's own date (shared with the desktop library).
+import { applyStartsToday } from "../../../server/startsToday.js";
 import {
   DEFAULT_SCENARIO_ID, DEFAULT_GAME_ID, EMPTY_FEATURE_COLLECTION, COVER_IMAGE_ASSET_KEY,
   JSON_ASSET_KEYS, STORAGE_JSON_ASSET_KEYS, OPTIONAL_JSON_ASSET_KEYS, RUNTIME_ONLY_JSON_ASSET_KEYS,
@@ -1259,11 +1261,22 @@ const copyScenarioOptionalAssets = (target, source) => {
   for (const key of PMTILES_ASSET_KEYS) if (source.pmtiles?.[key] !== undefined) target.pmtiles[key] = source.pmtiles[key].slice();
 };
 
+// A new game of a scenario that starts today (Modern Day) begins on the
+// player's own date (server/startsToday.js).
+const startTodayIfScenarioDoes = (targetRecord, sourceScenario, baseRecord) => {
+  targetRecord.json.game = applyStartsToday(targetRecord.json.game, {
+    scenarioGame: sourceScenario.json?.game,
+    baseGame: baseRecord?.json?.game,
+    builtIn: sourceScenario.id === DEFAULT_SCENARIO_ID,
+  });
+};
+
 const seedGameJsonFromScenario = (targetRecord, sourceScenario, baseRecord) => {
   const snapshot = { actions: jsonAsset(sourceScenario, "actions"), chat: jsonAsset(sourceScenario, "chat"), world: jsonAsset(sourceScenario, "world") };
   if (!scenarioLooksLikeRuntimeSnapshot(snapshot)) {
     targetRecord.json = {};
     for (const key of JSON_ASSET_KEYS) targetRecord.json[key] = cloneJson(sourceScenario.json?.[key] ?? JSON_ASSET_DEFAULTS[key]);
+    startTodayIfScenarioDoes(targetRecord, sourceScenario, baseRecord);
     return;
   }
   const base = baseRecord;
@@ -1274,6 +1287,7 @@ const seedGameJsonFromScenario = (targetRecord, sourceScenario, baseRecord) => {
     prompts: cloneJson(sourceScenario.json?.prompts && typeof sourceScenario.json.prompts === "object" ? sourceScenario.json.prompts : base.json.prompts),
     world: buildFreshWorldSeedFromScenario({ baseWorld: base.json.world, scenarioWorld: sourceScenario.json?.world }),
   };
+  startTodayIfScenarioDoes(targetRecord, sourceScenario, baseRecord);
 };
 
 const createScenario = async (body = {}) => {
@@ -2275,6 +2289,19 @@ const seedBuiltInPresets = () => (_presetSeeding ??= (async () => {
     const response = await fetch(`${base}presets/${id}.json`, { cache: "no-cache" });
     if (!response.ok) continue;
     const bundle = await response.json();
+    // A newer revision of a scenario seeded before (its flags or borders were
+    // corrected) replaces the old copy when no game is played on it. A copy with
+    // campaigns is left as it is, so nothing the player started changes under them.
+    if (done[id]) {
+      if (await getScenario(id)) {
+        if ((await gameIdsOnScenario(id)).length) {
+          done[id] = revision;
+          await kvPut(BUILT_IN_PRESETS_KEY, done);
+          continue;
+        }
+        await deleteScenario(id);
+      }
+    }
     const selected = (await getScenarioManifest()).selectedScenarioId;
     await importScenarioBundle(bundle);
     // An import selects what it added; a scenario arriving in the background must

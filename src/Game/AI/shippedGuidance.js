@@ -1004,6 +1004,7 @@ const FINGERPRINTS = [
   "iki1kanxx1",
   "iri2erz8w9",
   "is23zt6u2o",
+  "iseucspdc4",
   "it4i4ekvub",
   "iz0ysnqdjw",
   "j07nnqb6tp",

@@ -20,6 +20,7 @@ import { AI_OVERHAUL_CHROME } from "./aiOverhaulChrome.js";
 import { AIR_RAID_CHROME } from "./airRaidChrome.js";
 import { CHRONICLE_CHROME } from "./chronicleChrome.js";
 import { ESPIONAGE_2_CHROME } from "./espionage2Chrome.js";
+import { LIVING_HISTORY_CHROME } from "./livingHistoryChrome.js";
 import { MUSIC_CHROME } from "./musicChrome.js";
 import { ROSTRA_CHROME } from "./rostraChrome.js";
 import { SEASONS_CHROME } from "./seasonsChrome.js";
@@ -29,6 +30,7 @@ import { TURNING_POINT_CHROME } from "./turningPointChrome.js";
 import { WARS_AND_FRONTS_2_CHROME } from "./warsAndFronts2Chrome.js";
 
 export const THEMES = Object.freeze({
+  livingHistory: { Page: lazy(() => import("./LivingHistory.jsx")), chrome: LIVING_HISTORY_CHROME },
   turningPoint: { Page: lazy(() => import("./TurningPoint.jsx")), chrome: TURNING_POINT_CHROME },
   aiOverhaul: { Page: lazy(() => import("./AiOverhaul.jsx")), chrome: AI_OVERHAUL_CHROME },
   themes: { Page: lazy(() => import("./Themes.jsx")), chrome: THEMES_CHROME },
