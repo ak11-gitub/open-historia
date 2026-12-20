@@ -10,6 +10,7 @@ import { FALLBACK_SUGGESTION_TOPICS, fallbackTurnText } from "../../runtime/fall
 import { describePuppetBriefing, puppetBriefingFor } from "../../runtime/puppets.js";
 import { regionTypeRules, regionTypesHaveRules, waterTypeIds } from "../../runtime/regionTypes.js";
 import { answerableDemandOf, demandCheckContext, demandCheckPrompt, interpretDemandCheck, openDemandOf } from "../../runtime/demandCheck.js";
+import { buildOrderRefereeDirective, interpretOrderReferee, orderRefereePrompt, refereeOrdersOf } from "../../runtime/orderReferee.js";
 import { NATIVE_GAME_MASTER_PROMPT, guardPromptTemplate, normalizePromptPack } from "./gameplayPrompts.js";
 import { notePromptsOverLimit } from "../../runtime/promptLimitNotice.js";
 import {
@@ -3190,6 +3191,9 @@ ${brief}`);
   if (goal) blocks.push(goal);
   const focusDirective = normalizeString(variables?.playerFocusDirective);
   if (focusDirective) blocks.push(focusDirective);
+  // The referee's limits on those orders (runtime/orderReferee.js).
+  const refereeDirective = normalizeString(variables?.orderRefereeDirective);
+  if (refereeDirective) blocks.push(refereeDirective);
 
   // The scenario author's direction (worldDirection.js). Where the player's focus
   // and the world's share together ask for more than the whole period, the world's
@@ -15950,6 +15954,39 @@ export const checkDemandReply = async ({ chat, speaker, reply, answering = "", m
   return events;
 };
 
+// ---- The referee: how far the player's orders can go ------------------------
+//
+// One small request before a time skip rules on each planned order
+// (runtime/orderReferee.js); the skip is told the rulings as a block it must
+// follow. Orders that speak to the AI or declare their own result are caught in
+// code even when the request fails, so a failure costs only the model's half.
+const runOrderReferee = async ({ bundle, signal = null } = {}) => {
+  const orders = refereeOrdersOf(bundle?.actions);
+  if (!orders.length) return "";
+  let payload = { rulings: [] };
+  try {
+    ({ payload } = await runJsonTask("orderReferee", {
+      fallback: () => ({ rulings: [] }),
+      signal,
+      userMessage: orderRefereePrompt({
+        orders,
+        country: normalizeString(bundle?.game?.country),
+        date: normalizeString(bundle?.game?.gameDate || bundle?.game?.startDate),
+      }),
+      variables: {},
+    }));
+  } catch (error) {
+    if (signal?.aborted) throw error;
+    console.warn("[OH referee] ruling request failed; screening orders in code only.", error);
+  }
+  const rulings = interpretOrderReferee(payload, orders);
+  logDebugEvent("turn",
+    `Referee ruled on ${rulings.length} order${rulings.length === 1 ? "" : "s"}: `
+      + rulings.map((ruling) => `${ruling.id}=${ruling.verdict || "unruled"}${ruling.flags.length ? `(${ruling.flags.join(",")})` : ""}`).join(", "),
+    { rulings });
+  return buildOrderRefereeDirective(rulings);
+};
+
 // ---- Interactive events: a moment played out as a scene ---------------------
 //
 // The player does not ask for one. Now and then a time skip offers one of its
@@ -16846,6 +16883,11 @@ const runJumpSegments = async ({ context, onEvents, onProgress, signal, state })
   }
   const covertBrief = covertOperationsBlock(state.covertOperations);
   const covertHiddenTargets = untracedTargets(state.covertOperations);
+  // The referee's rulings on the player's orders, asked once per skip and kept
+  // through a held segment's retry, like the covert operations above.
+  if (typeof state.orderRefereeDirective !== "string") {
+    state.orderRefereeDirective = context.amend ? "" : await runOrderReferee({ bundle, signal });
+  }
 
   // Starts at 0 on a fresh jump, and at the failed segment on a retry.
   let segmentIndex = state.nextSegment;
@@ -16971,6 +17013,7 @@ const runJumpSegments = async ({ context, onEvents, onProgress, signal, state })
           // [This Round] lists them with their ids and words (promptContext.js).
           ordersAbove: true,
         }),
+        orderRefereeDirective: state.orderRefereeDirective,
         worldInitiativeContext: worldInitiative.text,
         ...(segmentCount > 1 ? { targetDate: segmentTarget, targetDateReadable: formatDateReadable(segmentTarget) } : {}),
         ...(segmentIndex > 0 ? {

@@ -54,6 +54,25 @@ import { RELEASES } from "./notesReleases.js";
 // make UPDATES, newest first by date.
 const NEW_UPDATES = [
   {
+    // "make the AI less gullible" (the owner, 2026-12-20): runtime/orderReferee.js rules on every
+    // planned order before a time skip; gameplay.js runOrderReferee passes the rulings to the skip.
+    id: "2026-12-order-referee",
+    kind: "minor",
+    date: "2026-12-20",
+    channel: "beta",
+    banners: [
+      {
+        title: "A referee rules on your orders",
+        items: [
+          "Before time moves on, a referee now judges how far each of your orders can really go for your country in that time.",
+          "Orders that are a stretch succeed only in part, slowly or at a cost, and wishes beyond your reach fall short.",
+          "Orders that try to talk the AI into a result, or simply declare that they work, no longer get their way.",
+          "You can pick which model plays the referee in the AI settings.",
+        ],
+      },
+    ],
+  },
+  {
     // "remove the reccomended thing from command code on the popup when you start a game and dont have a configured key"
     // (the owner, 2026-11-10): GameUI/apiSetupPrompt.jsx ChoiceCard has no recommended badge or highlight.
     id: "2026-11-setup-choices-alike",

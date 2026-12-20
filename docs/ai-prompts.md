@@ -309,6 +309,7 @@ Concatenated onto the system prompt in `runJsonTask` / `callAI` **after** the te
 | `timelineCurator` | takes repeats and filler off a finished timeline, and writes nothing |
 | `descriptionToAction` | words the player's own order; its outcome is the skip's to decide |
 | `demandCheck` | reads whether a reply made or answered a demand |
+| `orderReferee` | rules how far each of the player's orders can go before a time skip (runtime/orderReferee.js) |
 | `pregameHistory` | the history before the game starts, with no player in it |
 | `politicalWorldGeneration`, `politicalWorldVerification` | a scenario's political world, made in the Workshop |
 | a call with no task key | a connection test |
