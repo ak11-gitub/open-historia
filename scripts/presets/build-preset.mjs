@@ -288,6 +288,38 @@ if (spec.flags && typeof spec.flags === "object") {
     process.exit(1);
   }
 }
+// Colonies, dominions and puppet states: countries of their own on the map, each
+// tied to the power that rules it. spec.subjects is
+//   { SUBJECT: { overlord: CODE, kind: "protectorate"|"satellite"|"client", loyalty } }
+// where SUBJECT and overlord are polity codes, country codes or owner names, like
+// spec.flags. They become the game's puppet rows (runtime/puppets.js), open to
+// every country, so the overlord directs them and the model knows who rules whom.
+if (spec.subjects && typeof spec.subjects === "object") {
+  const owners = new Set(world.ownerCodes);
+  const ownerOf = (ref) => (spec.polities?.[ref] ? polityName(ref) : COUNTRY_NAMES[ref] || ref);
+  const subjectErrors = [];
+  const kinds = ["protectorate", "satellite", "client"];
+  world.puppets = Object.entries(spec.subjects).map(([ref, row]) => {
+    const puppet = ownerOf(ref);
+    const overlord = ownerOf(row?.overlord);
+    if (!owners.has(puppet)) subjectErrors.push(`subjects: "${ref}" is not a country on this map`);
+    if (!owners.has(overlord)) subjectErrors.push(`subjects[${ref}]: overlord "${row?.overlord}" is not a country on this map`);
+    if (!kinds.includes(row?.kind)) subjectErrors.push(`subjects[${ref}]: kind must be one of ${kinds.join(", ")}`);
+    return {
+      id: `preset-${String(ref).toLowerCase().replace(/[^a-z0-9]+/g, "-")}`,
+      overlord,
+      puppet,
+      kind: row?.kind,
+      loyalty: Number.isFinite(row?.loyalty) ? row.loyalty : 60,
+      secrecy: "open",
+      knownTo: [],
+      status: "active",
+      startedDate: row?.since ?? "",
+      lastUpdatedDate: spec.game?.startDate ?? "",
+    };
+  });
+  if (subjectErrors.length) die(`spec subject validation failed:\n  - ${subjectErrors.join("\n  - ")}`);
+}
 writeJson(path.join(scenarioDir, "world.json"), world);
 
 // Guarantee a color for every owner in the map (curated where known, else a
@@ -387,6 +419,7 @@ if (cityCollection) {
   console.log(`  cities.geojson: ${cityCollection.features.length} era cities (customCities=true)`);
 }
 console.log(`  polities: ${Object.keys(polityOverrides).length}`);
+if (world.puppets) console.log(`  subjects: ${world.puppets.map((p) => `${p.puppet} (${p.overlord})`).join(", ")}`);
 console.log("  per-polity region counts:");
 for (const [code, n] of Object.entries(perPolity).sort((a, b) => b[1] - a[1])) {
   console.log(`    ${String(code).padEnd(7)} ${n}`);

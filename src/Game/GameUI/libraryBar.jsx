@@ -2874,7 +2874,7 @@ const LibraryTopBar = ({ onOpenSettings }) => {
   // the player chose in the two-step picker, and go straight into it.
   const startGameForCountry = async (scenario, countryCode, difficulty) => {
     setCountryPicker(null);
-    setCustomRegionData(null); setPickerOwnerOverrides(null); setPickerColors(null); setPickerBackground(null);
+    setCustomRegionData(null); setPickerOwnerOverrides(null); setPickerColors(null); setPickerFlags(null); setPickerSubjects([]); setPickerBackground(null);
     setEditorError(null);
     setIsBusy(true);
     // Before the await: createGame({setActive}) remounts the UI mid-flight and
@@ -2914,7 +2914,7 @@ const LibraryTopBar = ({ onOpenSettings }) => {
   // scenario only for what it doesn't set, so the scenario is never touched.
   const startGameForFaction = async (scenario, faction, difficulty) => {
     setCountryPicker(null);
-    setCustomRegionData(null); setPickerOwnerOverrides(null); setPickerColors(null); setPickerBackground(null);
+    setCustomRegionData(null); setPickerOwnerOverrides(null); setPickerColors(null); setPickerFlags(null); setPickerSubjects([]); setPickerBackground(null);
     setEditorError(null);
     setIsBusy(true);
     setMenuOpen(false);
@@ -2985,7 +2985,7 @@ const LibraryTopBar = ({ onOpenSettings }) => {
   // into the game's own world, like a faction, so the scenario is never touched.
   const startGameForGroup = async (scenario, group, difficulty) => {
     setCountryPicker(null);
-    setCustomRegionData(null); setPickerOwnerOverrides(null); setPickerColors(null); setPickerBackground(null);
+    setCustomRegionData(null); setPickerOwnerOverrides(null); setPickerColors(null); setPickerFlags(null); setPickerSubjects([]); setPickerBackground(null);
     setEditorError(null);
     setIsBusy(true);
     setMenuOpen(false);
@@ -3057,7 +3057,7 @@ const LibraryTopBar = ({ onOpenSettings }) => {
     const isCurrent = pickerRequest.begin();
     setCountryQuery("");
     setCountryOptions([]);
-    setCustomRegionData(null); setPickerOwnerOverrides(null); setPickerColors(null); setPickerBackground(null);
+    setCustomRegionData(null); setPickerOwnerOverrides(null); setPickerColors(null); setPickerFlags(null); setPickerSubjects([]); setPickerBackground(null);
     setPlayGameId(null);
     setPickerTab("country");
     setPickerGroups([]);
@@ -3084,6 +3084,10 @@ const LibraryTopBar = ({ onOpenSettings }) => {
         downloadScenarioJsonAsset(scenario.id, "colors")
           .then((colors) => { if (colors && typeof colors === "object" && isCurrent()) setPickerColors(colors); })
           .catch(() => {});
+        downloadScenarioJsonAsset(scenario.id, "flags")
+          .then((flags) => { if (flags && typeof flags === "object" && isCurrent()) setPickerFlags(flags); })
+          .catch(() => {});
+        setPickerSubjects(Array.isArray(details?.data?.world?.puppets) ? details.data.world.puppets : []);
         setPickerGroups(scenarioGroupsFor(details?.data?.world));
         // Load custom region geometry so the map renders the scenario's actual
         // boundaries instead of the stock world seed.
@@ -4146,6 +4150,11 @@ const LibraryTopBar = ({ onOpenSettings }) => {
   // has none of it. See applyOwnerOverrides in CountryPickerMap.
   const [pickerOwnerOverrides, setPickerOwnerOverrides] = useState(null);
   const [pickerColors, setPickerColors] = useState(null);
+  // The scenario's own flags (flags.json), so a 1914 Canada flies its red ensign
+  // in the picker and not today's maple leaf.
+  const [pickerFlags, setPickerFlags] = useState(null);
+  // Its colonies, dominions and puppet states, so each says who rules it.
+  const [pickerSubjects, setPickerSubjects] = useState([]);
   // The scenario's own basemap for the picker, when it has one (CountryPickerMap
   // customBackground); null draws the picker on ESRI as it always has.
   const [pickerBackground, setPickerBackground] = useState(null);
@@ -4456,7 +4465,7 @@ const LibraryTopBar = ({ onOpenSettings }) => {
     setPlayGameId(gameId);
     setCountryQuery("");
     setCountryOptions([]);
-    setCustomRegionData(null); setPickerOwnerOverrides(null); setPickerColors(null); setPickerBackground(null);
+    setCustomRegionData(null); setPickerOwnerOverrides(null); setPickerColors(null); setPickerFlags(null); setPickerSubjects([]); setPickerBackground(null);
     setCountryPicker(scenario);
     loadCountryNames().catch(() => [])
       .then((allCountries) => {
@@ -4507,7 +4516,7 @@ const LibraryTopBar = ({ onOpenSettings }) => {
   const choosePlayCountry = async (countryCode, difficulty) => {
     const gid = playGameId;
     setCountryPicker(null);
-    setCustomRegionData(null); setPickerOwnerOverrides(null); setPickerColors(null); setPickerBackground(null);
+    setCustomRegionData(null); setPickerOwnerOverrides(null); setPickerColors(null); setPickerFlags(null); setPickerSubjects([]); setPickerBackground(null);
     setPlayGameId(null);
     if (!gid) return;
     setMenuOpen(false);
@@ -5076,6 +5085,8 @@ const LibraryTopBar = ({ onOpenSettings }) => {
                           ownerOverrides={pickerOwnerOverrides}
                           customBackground={pickerBackground}
                           colors={pickerColors}
+                          flags={pickerFlags}
+                          subjects={pickerSubjects}
                           onPickCountry={(code) => pickCountry(code)}
                           onPickDefault={() => pickCountry("")}
                           playGameId={playGameId}

@@ -27,7 +27,7 @@ const WEB_PRESETS = ["great-war-1914", "rhineland-1936", "wwii-1939", "missile-c
 // Raise a preset's revision when its content changes: the website then replaces
 // the copy a player already has, unless they have a game on it (libraryStore.js
 // seedBuiltInPresets). 2: historical flags and corrected borders.
-const REVISIONS = { "great-war-1914": 2, "rhineland-1936": 2, "missile-crisis-1962": 2 };
+const REVISIONS = { "great-war-1914": 3, "rhineland-1936": 3, "wwii-1939": 2, "missile-crisis-1962": 3, "fall-of-the-wall-1989": 2 };
 
 const readJson = (dir, rel, fallback) => {
   const file = path.join(dir, rel);

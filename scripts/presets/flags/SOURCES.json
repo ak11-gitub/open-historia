@@ -14,6 +14,9 @@
  "albania-1946": {
   "title": "Flag of Albania (1946–1992).svg"
  },
+ "australia": {
+  "title": "Flag of Australia (converted).svg"
+ },
  "austria-hungary": {
   "title": "Flag of Austria-Hungary (1869-1918).svg"
  },
@@ -28,6 +31,9 @@
  },
  "brazil-1968": {
   "title": "Flag of Brazil (1968–1992).svg"
+ },
+ "british-raj": {
+  "title": "British Raj Red Ensign.svg"
  },
  "bulgaria-1948": {
   "title": "Flag of Bulgaria (1948–1967).svg"
@@ -50,6 +56,12 @@
  "cameroon-1961": {
   "title": "Flag of Cameroon (1961–1975).svg"
  },
+ "canada-1868": {
+  "title": "Canadian Red Ensign (1868–1921).svg"
+ },
+ "canada-1921": {
+  "title": "Canadian Red Ensign (1921–1957).svg"
+ },
  "canada-1957": {
   "title": "Canadian Red Ensign (1957–1965).svg"
  },
@@ -61,6 +73,9 @@
  },
  "comoros-1978": {
   "title": "Flag of the Comoros (1978–1992).svg"
+ },
+ "congo-free-state": {
+  "title": "Flag of Congo Free State.svg"
  },
  "congo-leopoldville": {
   "title": "Flag of the Republic of the Congo (Léopoldville) (1960–1963).svg"
@@ -88,6 +103,9 @@
  },
  "ethiopia-1987": {
   "title": "Flag of Ethiopia (1987–1991).svg"
+ },
+ "france": {
+  "title": "Flag of France.svg"
  },
  "german-empire": {
   "title": "Flag of the German Empire.svg"
@@ -167,6 +185,12 @@
  "nejd": {
   "title": "Flag of the Emirate of Nejd and Hasa.svg"
  },
+ "netherlands": {
+  "title": "Flag of the Netherlands.svg"
+ },
+ "new-zealand": {
+  "title": "Flag of New Zealand.svg"
+ },
  "north-vietnam": {
   "title": "Flag of North Vietnam (1955–1976).svg"
  },
@@ -184,6 +208,9 @@
  },
  "poland": {
   "title": "Flag of Poland.svg"
+ },
+ "portugal": {
+  "title": "Flag of Portugal.svg"
  },
  "rhodesia-nyasaland": {
   "title": "Flag of the Federation of Rhodesia and Nyasaland.svg"
@@ -223,6 +250,9 @@
  },
  "slovakia-1939": {
   "title": "Flag of Slovakia (1939–1945).svg"
+ },
+ "south-africa-1912": {
+  "title": "Red Ensign of South Africa (1912–1951).svg"
  },
  "south-africa-1928": {
   "title": "Flag of South Africa (1928–1994).svg"
@@ -274,6 +304,9 @@
  },
  "uar": {
   "title": "Flag of the United Arab Republic (1958–1971).svg"
+ },
+ "united-kingdom": {
+  "title": "Flag of the United Kingdom.svg"
  },
  "upper-volta": {
   "title": "Flag of Upper Volta.svg"

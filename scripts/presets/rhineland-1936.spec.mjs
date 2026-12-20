@@ -65,30 +65,48 @@ export default {
     SIA: { name: "Siam", color: "#4068bf", aliases: ["Kingdom of Siam", "Thailand"] },
     DAN: { name: "Denmark", color: "#8a5f6d", aliases: ["Kingdom of Denmark"] },
     LIT: { name: "Lithuania", color: "#a0a050", aliases: ["Republic of Lithuania"] },
+  // The dominions, the Raj and the great colonies are countries of their own, each
+  // tied to the power that rules it (see `subjects` below).
+    RAJ: { name: "British Raj", color: "#d4789a", aliases: ["India", "British India", "Indian Empire"] },
+    CAN: { name: "Canada", color: "#a8406a", aliases: ["Dominion of Canada"] },
+    AUS: { name: "Australia", color: "#b85a85", aliases: ["Commonwealth of Australia"] },
+    NZL: { name: "New Zealand", color: "#cc6690", aliases: ["Dominion of New Zealand"] },
+    SAF: { name: "Union of South Africa", color: "#9a3f62", aliases: ["South Africa"] },
+    INC: { name: "French Indochina", color: "#5f86d8", aliases: ["Indochina", "Indochinese Union"] },
+    DEI: { name: "Dutch East Indies", color: "#e8a050", aliases: ["Netherlands East Indies", "Indonesia"] },
+    BCO: { name: "Belgian Congo", color: "#c4a648", aliases: ["Congo"] },
   },
 
   countryAssignments: {
+    // The Raj, the dominions and the great colonies: countries of their own (see subjects).
+    RAJ: ["IND", "PAK", "BGD", "MMR"],
+    CAN: ["CAN"],
+    AUS: ["AUS", "PNG", "NRU"],
+    NZL: ["NZL", "COK"],
+    SAF: ["ZAF", "NAM"],
+    INC: ["VNM", "LAO", "KHM"],
+    DEI: ["IDN"],
+    BCO: ["COD", "RWA", "BDI"],
     GER: ["DEU"],
     POL: ["POL"],
     CZS: ["CZE", "SVK"],
     ITA: ["ITA", "LBY", "ERI", "SOM", "ALB"],
     SOV: ["RUS", "UKR", "BLR", "KAZ", "UZB", "TKM", "TJK", "KGZ", "GEO", "ARM", "AZE"],
-    GBR: ["AIA", "BMU", "CYM", "VGB", "TCA", "MSR", "GGY", "JEY", "IMN", "SHN", "VCT", "XAD", "ZNC", "COK", "TKL", "TUV", "VUT", "NRU", 
-      "GBR", "IND", "PAK", "BGD", "MMR", "LKA",
-      "CAN", "AUS", "NZL", "ZAF", "NAM",
+    GBR: ["AIA", "BMU", "CYM", "VGB", "TCA", "MSR", "GGY", "JEY", "IMN", "SHN", "VCT", "XAD", "ZNC", "TKL", "TUV", "VUT", 
+      "GBR", "LKA",
       "NGA", "GHA", "KEN", "UGA", "TZA", "ZMB", "ZWE", "MWI", "BWA", "LSO", "SWZ", "SDN", "SSD", "SLE", "GMB",
       "GUY", "BLZ", "JAM", "TTO", "BHS", "BRB", "ATG", "DMA", "GRD", "KNA", "LCA",
       "CYP", "MLT", "MYS", "SGP", "BRN", "JOR", "ISR", "PSE",
       "KWT", "BHR", "QAT", "ARE",
-      "FJI", "SLB", "TON", "PNG", "MUS", "SYC",
+      "FJI", "SLB", "TON", "MUS", "SYC",
     ],
     FRA: ["BLM", "MYT", "SPM", "WLF", "ATF", 
-      "FRA", "DZA", "TUN", "MAR", "SYR", "LBN", "VNM", "LAO", "KHM",
+      "FRA", "DZA", "TUN", "MAR", "SYR", "LBN",
       "SEN", "MLI", "CIV", "GIN", "BFA", "BEN", "NER", "TCD", "CAF", "COG", "GAB", "CMR", "MRT", "TGO",
       "MDG", "DJI", "COM", "GUF", "NCL", "PYF", "REU", "GLP", "MTQ",
     ],
-    NLD: ["BES", "NLD", "IDN", "SUR"],
-    BEL: ["BEL", "COD", "RWA", "BDI"],
+    NLD: ["BES", "NLD", "SUR"],
+    BEL: ["BEL"],
     POR: ["PRT", "AGO", "MOZ", "GNB", "CPV", "STP", "TLS"],
     ESP: ["ESP", "ESH", "GNQ"],
     USA: ["ASM", "UMI", "VIR", "USA", "PHL", "PRI", "GUM"],
@@ -108,8 +126,8 @@ export default {
     // Gilgit, the Indian and Pakistani Kashmir lines, Arunachal): British India
     // and its princely state of Jammu and Kashmir in this year, not the modern
     // owners they otherwise kept.
-    "Z01.14_1": "GBR", "Z06.6_1": "GBR", "Z06.1_1": "GBR", "Z04.13_1": "GBR", "Z09.13_1": "GBR",
-    "Z05.35_1": "GBR", "Z09.35_1": "GBR", "Z07.3_1": "GBR",
+    "Z01.14_1": "RAJ", "Z06.6_1": "RAJ", "Z06.1_1": "RAJ", "Z04.13_1": "RAJ", "Z09.13_1": "RAJ",
+    "Z05.35_1": "RAJ", "Z09.35_1": "RAJ", "Z07.3_1": "RAJ",
     // Aksai Chin and the other Chinese-held strips: Xinjiang is Chinese.
     "Z02.28_1": "CHI", "Z03.28_1": "CHI",
     // The strips of Tibet the modern map draws apart go with Tibet.
@@ -257,7 +275,27 @@ export default {
   // Each country's flag as it was in this year (scripts/presets/flags/, sources
   // in SOURCES.json): every era polity, and the countries that kept their modern
   // owner but flew another flag then. The rest fly the flag they fly today.
+  // Who rules whom: each colony, dominion and puppet state is its own country,
+  // directed by its overlord. kind: client = self-governing dominion or client
+  // state, protectorate = ruled colony, satellite = puppet regime. loyalty is the
+  // starting 0-100 the game hides behind a band.
+  subjects: {
+    RAJ: { overlord: "GBR", kind: "protectorate", loyalty: 50, since: "1858-08-02" }, // the Congress movement presses for self-rule
+    CAN: { overlord: "GBR", kind: "client", loyalty: 80, since: "1867-07-01" }, // sovereign in law since the Statute of Westminster, loyal in practice
+    AUS: { overlord: "GBR", kind: "client", loyalty: 85, since: "1901-01-01" },
+    NZL: { overlord: "GBR", kind: "client", loyalty: 85, since: "1907-09-26" },
+    SAF: { overlord: "GBR", kind: "client", loyalty: 60, since: "1910-05-31" },
+    INC: { overlord: "FRA", kind: "protectorate", loyalty: 45, since: "1887-10-17" },
+    DEI: { overlord: "NLD", kind: "protectorate", loyalty: 50, since: "1816-08-19" },
+    BCO: { overlord: "BEL", kind: "protectorate", loyalty: 55, since: "1908-11-15" },
+    MAN: { overlord: "JAP", kind: "satellite", loyalty: 30, since: "1932-03-01" }, // the Kwantung Army rules behind the Emperor Puyi
+    MON: { overlord: "SOV", kind: "satellite", loyalty: 55, since: "1924-11-26" },
+    TUV: { overlord: "SOV", kind: "satellite", loyalty: 50, since: "1921-08-14" },
+  },
+
   flags: {
+    GBR: "united-kingdom", FRA: "france", RAJ: "british-raj", CAN: "canada-1921", AUS: "australia", NZL: "new-zealand", SAF: "south-africa-1928",
+    INC: "france", DEI: "netherlands", BCO: "congo-free-state",
     GER: "germany-1935", POL: "poland", CZS: "czechoslovakia", ITA: "italy-kingdom", SOV: "soviet-1924",
     ESP: "spain-republic", USA: "usa-48", JAP: "japan", MAN: "manchukuo", CHI: "roc", TIB: "tibet",
     MON: "mongolia-1930", TUV: "tuva-1933", YUG: "yugoslavia-kingdom", ROU: "romania-kingdom",
@@ -269,6 +307,7 @@ export default {
 
   simulationRules:
     "It is 7 March 1936. German troops have just reoccupied the demilitarised Rhineland, " +
+    "The dominions (Canada, Australia, New Zealand, South Africa), the British Raj, French Indochina, the Dutch East Indies and the Belgian Congo are their own countries on the map, each ruled or directed by its overlord; Manchukuo is a Japanese puppet, and Mongolia and Tuva are Soviet satellites. " +
     "breaking the Treaty of Versailles and the Locarno Pact. France has a larger army but a " +
     "caretaker government weeks from an election; Britain is unwilling to fight over it. " +
     "Italy is fighting in Ethiopia: Addis Ababa has not fallen yet, and the League of Nations " +
