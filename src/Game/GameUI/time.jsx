@@ -3976,7 +3976,9 @@ const DateWidget = ({
         </button>
 
         <div style={{ alignItems: "center", display: "flex", flex: 1, flexDirection: "column", justifyContent: "center", minWidth: 0 }}>
-        {playerCountry ? (
+        {/* On a desktop the nation card at the top left names the country
+            (other.jsx), so the date stands alone here. */}
+        {playerCountry && isMobile ? (
             // On a touch screen the country sits over the date: the buttons are
             // finger-sized, and side by side the name was cut down to its first
             // few letters.

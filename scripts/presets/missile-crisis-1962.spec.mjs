@@ -69,6 +69,10 @@ export default {
     ZAF: { name: "South Africa", color: "#6a7a5a", aliases: ["Republic of South Africa"] },
     CYP: { name: "Cyprus", color: "#b07a3a", aliases: ["Republic of Cyprus"] },
     PAK: { name: "Pakistan", color: "#3a7a4a", aliases: ["East Pakistan", "West Pakistan"] },
+  // The dominions, the Raj and the great colonies are countries of their own, each
+  // tied to the power that rules it (see `subjects` below).
+    ANG: { name: "Portuguese Angola", color: "#3e9a85", aliases: ["Angola"] },
+    MOZ: { name: "Portuguese Mozambique", color: "#4aa890", aliases: ["Mozambique"] },
   },
 
   countryAssignments: {
@@ -86,7 +90,9 @@ export default {
       "MLT", "SGP", "BRN", "BHR", "QAT", "ARE", "FJI", "SLB", "TON",
     ],
     FRA: ["BLM", "MYT", "SPM", "WLF", "ATF", "FRA", "DJI", "COM", "GUF", "NCL", "PYF", "REU", "GLP", "MTQ"],
-    POR: ["PRT", "AGO", "MOZ", "GNB", "CPV", "STP", "TLS"],
+    POR: ["PRT", "GNB", "CPV", "STP", "TLS"],
+    ANG: ["AGO"],
+    MOZ: ["MOZ"],
     ESP: ["ESP", "ESH", "GNQ"],
     NLD: ["BES", "NLD", "SUR"],
     AUS: ["NRU", "AUS", "PNG"],
@@ -224,7 +230,25 @@ export default {
   // Each country's flag as it was in this year (scripts/presets/flags/, sources
   // in SOURCES.json): every era polity, and the countries that kept their modern
   // owner but flew another flag then. The rest fly the flag they fly today.
+  // Who rules whom: each colony, dominion and puppet state is its own country,
+  // directed by its overlord. kind: client = self-governing dominion or client
+  // state, protectorate = ruled colony, satellite = puppet regime. loyalty is the
+  // starting 0-100 the game hides behind a band.
+  subjects: {
+    ANG: { overlord: "POR", kind: "protectorate", loyalty: 40, since: "1951-06-11" }, // an overseas province at war with its rebels since 1961
+    MOZ: { overlord: "POR", kind: "protectorate", loyalty: 50, since: "1951-06-11" },
+    FRN: { overlord: "GBR", kind: "client", loyalty: 55, since: "1953-08-01" }, // a self-governing federation under the Crown
+    GDR: { overlord: "SOV", kind: "satellite", loyalty: 55, since: "1949-10-07" },
+    CZS: { overlord: "SOV", kind: "satellite", loyalty: 60, since: "1948-02-25" },
+    POL: { overlord: "SOV", kind: "satellite", loyalty: 50, since: "1947-01-19" },
+    HUN: { overlord: "SOV", kind: "satellite", loyalty: 45, since: "1949-08-20" }, // crushed in 1956
+    BGR: { overlord: "SOV", kind: "satellite", loyalty: 70, since: "1946-09-15" },
+    ROU: { overlord: "SOV", kind: "satellite", loyalty: 50, since: "1947-12-30" },
+    MNG: { overlord: "SOV", kind: "satellite", loyalty: 65, since: "1924-11-26" },
+  },
+
   flags: {
+    ANG: "portugal", MOZ: "portugal",
     SOV: "soviet-1955", FRG: "germany", GDR: "east-germany", CZS: "czechoslovakia", YUG: "yugoslavia-sfr",
     DRV: "north-vietnam", RVN: "south-vietnam", ESP: "spain-1945", FRN: "rhodesia-nyasaland",
     TAN: "tanganyika", UAR: "uar", SYR: "syria-1932", ETH: "ethiopia-1897", SUD: "sudan-1956",
@@ -253,7 +277,8 @@ export default {
     "republicans. Technology must reflect 1962: hydrogen bombs, early ICBMs and Polaris " +
     "submarines, U-2 spy planes, satellites in orbit, jet fighters, no personal computers " +
     "or internet. Map notes: West Berlin is shown East German; Western New Guinea is under UN " +
-    "administration though shown Dutch; Sikkim is an Indian protectorate.",
+    "administration though shown Dutch; Sikkim is an Indian protectorate. " +
+    "Portuguese Angola and Mozambique are their own countries on the map but ruled from Lisbon, and Angola is already in revolt. The Federation of Rhodesia and Nyasaland governs itself under the British Crown. East Germany, Czechoslovakia, Poland, Hungary, Bulgaria, Romania and Mongolia are Soviet satellites: separate countries whose governments take their direction from Moscow.",
 
   startingTimelineText:
     "Tuesday, 16 October 1962. At 8:45 in the morning, the National Security Adviser walks " +

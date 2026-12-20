@@ -218,6 +218,20 @@ export default {
   // Each country's flag as it was in this year (scripts/presets/flags/, sources
   // in SOURCES.json): every era polity, and the countries that kept their modern
   // owner but flew another flag then. The rest fly the flag they fly today.
+  // Who rules whom: each colony, dominion and puppet state is its own country,
+  // directed by its overlord. kind: client = self-governing dominion or client
+  // state, protectorate = ruled colony, satellite = puppet regime. loyalty is the
+  // starting 0-100 the game hides behind a band.
+  subjects: {
+    GDR: { overlord: "SOV", kind: "satellite", loyalty: 30, since: "1949-10-07" }, // the Wall opens tonight
+    CZS: { overlord: "SOV", kind: "satellite", loyalty: 35, since: "1948-02-25" },
+    POL: { overlord: "SOV", kind: "satellite", loyalty: 30, since: "1947-01-19" }, // Solidarity already leads the government
+    HUN: { overlord: "SOV", kind: "satellite", loyalty: 30, since: "1949-08-20" },
+    BGR: { overlord: "SOV", kind: "satellite", loyalty: 45, since: "1946-09-15" },
+    MNG: { overlord: "SOV", kind: "satellite", loyalty: 50, since: "1924-11-26" },
+    AFG: { overlord: "SOV", kind: "client", loyalty: 45, since: "1978-04-28" }, // Soviet troops left in February
+  },
+
   flags: {
     SOV: "soviet-1955", GDR: "east-germany", FRG: "germany", CZS: "czechoslovakia", YUG: "yugoslavia-sfr",
     YAR: "north-yemen", PDY: "south-yemen", ZAF: "south-africa-1928", ETH: "ethiopia-1987",
@@ -250,7 +264,8 @@ export default {
     "1989: personal computers but no public web, no mobile internet, satellite TV, cruise " +
     "missiles, the first stealth aircraft, nuclear arsenals at their Cold War height. " +
     "Map notes: West Berlin is a Western enclave inside East Germany, shown East German; the " +
-    "Western Sahara is contested by the Polisario Front, which holds its eastern strip.",
+    "Western Sahara is contested by the Polisario Front, which holds its eastern strip. " +
+    "East Germany, Czechoslovakia, Poland, Hungary, Bulgaria and Mongolia are Soviet satellites and Afghanistan a Soviet client: separate countries that have taken their direction from Moscow, though Gorbachev will no longer send tanks to keep them in line.",
 
   startingTimelineText:
     "Thursday, 9 November 1989. Just before seven in the evening, a tired Politburo spokesman " +

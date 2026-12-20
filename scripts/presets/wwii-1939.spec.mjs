@@ -73,10 +73,29 @@ export default {
     TIB: { name: "Tibet", color: "#b07a4a", aliases: ["Ganden Phodrang"] },
     TUV: { name: "Tuvan People's Republic", color: "#8a6a5a", aliases: ["Tannu Tuva", "Tuva"] },
     DAN: { name: "Denmark", color: "#8a5f6d", aliases: ["Kingdom of Denmark"] },
+  // The dominions, the Raj and the great colonies are countries of their own, each
+  // tied to the power that rules it (see `subjects` below).
+    RAJ: { name: "British Raj", color: "#d4789a", aliases: ["India", "British India", "Indian Empire"] },
+    CAN: { name: "Canada", color: "#a8406a", aliases: ["Dominion of Canada"] },
+    AUS: { name: "Australia", color: "#b85a85", aliases: ["Commonwealth of Australia"] },
+    NZL: { name: "New Zealand", color: "#cc6690", aliases: ["Dominion of New Zealand"] },
+    SAF: { name: "Union of South Africa", color: "#9a3f62", aliases: ["South Africa"] },
+    INC: { name: "French Indochina", color: "#5f86d8", aliases: ["Indochina", "Indochinese Union"] },
+    DEI: { name: "Dutch East Indies", color: "#e8a050", aliases: ["Netherlands East Indies", "Indonesia"] },
+    BCO: { name: "Belgian Congo", color: "#c4a648", aliases: ["Congo"] },
   },
 
   // Whole-country grants (every GID_1 of these modern GID_0 -> owner).
   countryAssignments: {
+    // The Raj, the dominions and the great colonies: countries of their own (see subjects).
+    RAJ: ["IND", "PAK", "BGD"],
+    CAN: ["CAN"],
+    AUS: ["AUS", "PNG"],
+    NZL: ["NZL"],
+    SAF: ["ZAF", "NAM"],
+    INC: ["VNM", "LAO", "KHM"],
+    DEI: ["IDN"],
+    BCO: ["COD", "RWA", "BDI"],
     // — Greater Germany: Anschluss (Austria) + the Czech lands (Protectorate).
     // This grant IS the annexation, and it is why Austria and the Czech lands read
     // "Germany" on the map without a relabel: their owner is Germany.
@@ -97,26 +116,24 @@ export default {
     //   (Éire is neutral, left out; Egypt, Iraq and Nepal are treaty-bound but
     //   independent and keep their own governments).
     GBR: [
-      "GBR", "IND", "PAK", "BGD", "MMR", "LKA", "SSD", "ZNC", "XAD",
-      "CAN", "AUS", "NZL", "ZAF", "NAM",
+      "GBR", "MMR", "LKA", "SSD", "ZNC", "XAD",
       "NGA", "GHA", "KEN", "UGA", "TZA", "ZMB", "ZWE", "MWI", "BWA", "LSO", "SWZ", "SDN", "SLE", "GMB",
       "GUY", "BLZ", "JAM", "TTO", "BHS", "BRB", "ATG", "DMA", "GRD", "KNA", "LCA", "CYM", "VGB", "TCA",
       "CYP", "MLT", "MYS", "SGP", "BRN", "JOR", "ISR", "PSE",
       "BHR", "QAT", "ARE", "KWT",
-      "FJI", "SLB", "PNG", "MUS", "SYC",
+      "FJI", "SLB", "MUS", "SYC",
     ],
     // — French Empire: North Africa, Levant mandates, Indochina, West/Equatorial Africa, islands.
     FRA: [
       "FRA", "DZA", "TUN", "MAR", "SYR", "LBN",
-      "VNM", "LAO", "KHM",
       "SEN", "MLI", "CIV", "GIN", "BFA", "BEN", "NER", "TCD", "CAF", "COG", "GAB", "CMR", "MRT", "TGO",
       "MDG", "DJI", "COM",
       "GUF", "NCL", "PYF", "MYT", "REU", "GLP", "MTQ", "SPM", "WLF", "ATF",
     ],
     // — Dutch Empire.
-    NLD: ["NLD", "IDN", "SUR"],
+    NLD: ["NLD", "SUR"],
     // — Belgian Empire.
-    BEL: ["BEL", "COD", "RWA", "BDI"],
+    BEL: ["BEL"],
     // — Portuguese Empire.
     POR: ["PRT", "AGO", "MOZ", "GNB", "CPV", "STP", "TLS"],
     // — Spanish State.
@@ -143,8 +160,8 @@ export default {
     // Gilgit, the Indian and Pakistani Kashmir lines, Arunachal): British India
     // and its princely state of Jammu and Kashmir in this year, not the modern
     // owners they otherwise kept.
-    "Z01.14_1": "GBR", "Z06.6_1": "GBR", "Z06.1_1": "GBR", "Z04.13_1": "GBR", "Z09.13_1": "GBR",
-    "Z05.35_1": "GBR", "Z09.35_1": "GBR", "Z07.3_1": "GBR",
+    "Z01.14_1": "RAJ", "Z06.6_1": "RAJ", "Z06.1_1": "RAJ", "Z04.13_1": "RAJ", "Z09.13_1": "RAJ",
+    "Z05.35_1": "RAJ", "Z09.35_1": "RAJ", "Z07.3_1": "RAJ",
     // Aksai Chin and the other Chinese-held strips: Xinjiang is Chinese.
     "Z02.28_1": "CHI", "Z03.28_1": "CHI",
     // The strips of Tibet the modern map draws apart go with Tibet.
@@ -324,7 +341,28 @@ export default {
   // Each country's flag as it was in this year (scripts/presets/flags/, sources
   // in SOURCES.json): every era polity, and the countries that kept their modern
   // owner but flew another flag then. The rest fly the flag they fly today.
+  // Who rules whom: each colony, dominion and puppet state is its own country,
+  // directed by its overlord. kind: client = self-governing dominion or client
+  // state, protectorate = ruled colony, satellite = puppet regime. loyalty is the
+  // starting 0-100 the game hides behind a band.
+  subjects: {
+    RAJ: { overlord: "GBR", kind: "protectorate", loyalty: 50, since: "1858-08-02" }, // the Congress movement presses for self-rule
+    CAN: { overlord: "GBR", kind: "client", loyalty: 80, since: "1867-07-01" }, // sovereign in law since the Statute of Westminster, loyal in practice
+    AUS: { overlord: "GBR", kind: "client", loyalty: 85, since: "1901-01-01" },
+    NZL: { overlord: "GBR", kind: "client", loyalty: 85, since: "1907-09-26" },
+    SAF: { overlord: "GBR", kind: "client", loyalty: 60, since: "1910-05-31" },
+    INC: { overlord: "FRA", kind: "protectorate", loyalty: 45, since: "1887-10-17" },
+    DEI: { overlord: "NLD", kind: "protectorate", loyalty: 50, since: "1816-08-19" },
+    BCO: { overlord: "BEL", kind: "protectorate", loyalty: 55, since: "1908-11-15" },
+    MAN: { overlord: "JAP", kind: "satellite", loyalty: 30, since: "1932-03-01" }, // the Kwantung Army rules behind the Emperor Puyi
+    MON: { overlord: "SOV", kind: "satellite", loyalty: 55, since: "1924-11-26" },
+    TUV: { overlord: "SOV", kind: "satellite", loyalty: 50, since: "1921-08-14" },
+    SVK: { overlord: "GER", kind: "satellite", loyalty: 55, since: "1939-03-14" }, // Tiso's Slovak State, a German client
+  },
+
   flags: {
+    GBR: "united-kingdom", FRA: "france", RAJ: "british-raj", CAN: "canada-1921", AUS: "australia", NZL: "new-zealand", SAF: "south-africa-1928",
+    INC: "france", DEI: "netherlands", BCO: "congo-free-state",
     GER: "germany-1935", SIA: "thailand", SVK: "slovakia-1939", ITA: "italy-kingdom", JAP: "japan",
     MAN: "manchukuo", SOV: "soviet-1936", ESP: "spain-1938", USA: "usa-48", YUG: "yugoslavia-kingdom",
     ROU: "romania-kingdom", CHI: "roc", MON: "mongolia-1930", TIB: "tibet", TUV: "tuva-1933", DAN: "denmark",
@@ -351,7 +389,8 @@ export default {
     "sea. Colonial empires (British, French, Dutch, Belgian, Portuguese) are intact and " +
     "supply manpower and resources to their mother countries. Note that the map shows modern " +
     "province borders approximating 1939 control; the Polish Corridor, Danzig and the exact " +
-    "Sudeten line are approximate.",
+    "Sudeten line are approximate. " +
+    "The dominions (Canada, Australia, New Zealand, South Africa), the British Raj, French Indochina, the Dutch East Indies and the Belgian Congo are their own countries on the map, each ruled or directed by its overlord; Manchukuo is a Japanese puppet, and Mongolia and Tuva are Soviet satellites. Slovakia is a German client state.",
 
   startingTimelineText:
     "September 1939. At dawn the German battleship Schleswig-Holstein opens fire on the Polish " +

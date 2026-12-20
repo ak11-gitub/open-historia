@@ -69,6 +69,16 @@ export default {
     NEJ: { name: "Emirate of Nejd and Hasa", color: "#8a7a3a", aliases: ["Nejd", "House of Saud"] },
     SHM: { name: "Emirate of Jabal Shammar", color: "#6a5a3a", aliases: ["Rashidi Emirate", "Ha'il"] },
     DAN: { name: "Denmark", color: "#8a5f6d", aliases: ["Kingdom of Denmark"] },
+  // The dominions, the Raj and the great colonies are countries of their own, each
+  // tied to the power that rules it (see `subjects` below).
+    RAJ: { name: "British Raj", color: "#d4789a", aliases: ["India", "British India", "Indian Empire"] },
+    CAN: { name: "Canada", color: "#a8406a", aliases: ["Dominion of Canada"] },
+    AUS: { name: "Australia", color: "#b85a85", aliases: ["Commonwealth of Australia"] },
+    NZL: { name: "New Zealand", color: "#cc6690", aliases: ["Dominion of New Zealand"] },
+    SAF: { name: "Union of South Africa", color: "#9a3f62", aliases: ["South Africa"] },
+    INC: { name: "French Indochina", color: "#5f86d8", aliases: ["Indochina", "Indochinese Union"] },
+    DEI: { name: "Dutch East Indies", color: "#e8a050", aliases: ["Netherlands East Indies", "Indonesia"] },
+    BCO: { name: "Belgian Congo", color: "#c4a648", aliases: ["Congo"] },
   },
 
   countryAssignments: {
@@ -76,16 +86,15 @@ export default {
     AUH: ["AUT", "HUN", "CZE", "SVK", "SVN", "HRV", "BIH"],
     RUS: ["ALA", "RUS", "UKR", "BLR", "MDA", "FIN", "EST", "LVA", "LTU", "KAZ", "UZB", "TKM", "TJK", "KGZ", "GEO", "ARM", "AZE"],
     OTT: ["TUR", "SYR", "LBN", "ISR", "PSE", "JOR", "IRQ"],
-    GBR: ["AIA", "BMU", "CYM", "VGB", "TCA", "MSR", "GGY", "JEY", "IMN", "SHN", "VCT", "XAD", "ZNC", "COK", "TKL", "TUV", "VUT", 
-      "GBR", "IRL", "IND", "PAK", "BGD", "MMR", "LKA",
-      "CAN", "AUS", "NZL", "ZAF",
+    GBR: ["AIA", "BMU", "CYM", "VGB", "TCA", "MSR", "GGY", "JEY", "IMN", "SHN", "VCT", "XAD", "ZNC", "TKL", "TUV", "VUT", 
+      "GBR", "IRL", "LKA",
       "NGA", "GHA", "KEN", "UGA", "ZMB", "ZWE", "MWI", "BWA", "LSO", "SWZ", "SDN", "SSD", "SLE", "GMB",
       "GUY", "BLZ", "JAM", "TTO", "BHS", "BRB", "ATG", "DMA", "GRD", "KNA", "LCA",
       "CYP", "MLT", "MYS", "SGP", "BRN", "KWT", "BHR", "ARE",
       "FJI", "SLB", "TON", "MUS", "SYC",
     ],
     FRA: ["BLM", "MYT", "SPM", "WLF", "ATF", 
-      "FRA", "DZA", "TUN", "MAR", "VNM", "LAO", "KHM",
+      "FRA", "DZA", "TUN", "MAR",
       "SEN", "MLI", "CIV", "GIN", "BFA", "BEN", "NER", "TCD", "CAF", "COG", "GAB", "MRT",
       "MDG", "DJI", "COM", "GUF", "NCL", "PYF", "REU", "GLP", "MTQ",
     ],
@@ -93,8 +102,16 @@ export default {
     SRB: ["SRB", "XKO", "MKD"],
     BUL: ["BGR"],
     ROU: ["ROU"],
-    NLD: ["BES", "NLD", "IDN", "SUR"],
-    BEL: ["BEL", "COD"],
+    NLD: ["BES", "NLD", "SUR"],
+    BEL: ["BEL"],
+    RAJ: ["IND", "PAK", "BGD", "MMR"],
+    CAN: ["CAN"],
+    AUS: ["AUS"],
+    NZL: ["NZL", "COK"],
+    SAF: ["ZAF"],
+    INC: ["VNM", "LAO", "KHM"],
+    DEI: ["IDN"],
+    BCO: ["COD"],
     POR: ["PRT", "AGO", "MOZ", "GNB", "CPV", "STP", "TLS"],
     ESP: ["ESP", "ESH", "GNQ"],
     USA: ["ASM", "UMI", "USA", "PHL", "PRI", "GUM"],
@@ -112,8 +129,8 @@ export default {
     // Gilgit, the Indian and Pakistani Kashmir lines, Arunachal): British India
     // and its princely state of Jammu and Kashmir in this year, not the modern
     // owners they otherwise kept.
-    "Z01.14_1": "GBR", "Z06.6_1": "GBR", "Z06.1_1": "GBR", "Z04.13_1": "GBR", "Z09.13_1": "GBR",
-    "Z05.35_1": "GBR", "Z09.35_1": "GBR", "Z07.3_1": "GBR",
+    "Z01.14_1": "RAJ", "Z06.6_1": "RAJ", "Z06.1_1": "RAJ", "Z04.13_1": "RAJ", "Z09.13_1": "RAJ",
+    "Z05.35_1": "RAJ", "Z09.35_1": "RAJ", "Z07.3_1": "RAJ",
     // Aksai Chin and the other Chinese-held strips: Xinjiang is Chinese.
     "Z02.28_1": "CHI", "Z03.28_1": "CHI",
     // The strips of Tibet the modern map draws apart go with Tibet.
@@ -152,7 +169,7 @@ export default {
     // German New Guinea: the north coast, the Bismarck Archipelago and Bougainville.
     // Papua in the south is Australian, and so British here.
     ...assign("GER", ids("PNG", [11, 12, 14, 16, 18, 1, 20, 4, 5, 3, 6, 7, 10, 21])),
-    ...assign("GBR", ids("PNG", [2, 8, 9, 13, 15, 17, 19, 22])),
+    ...assign("AUS", ids("PNG", [2, 8, 9, 13, 15, 17, 19, 22])), // British Papua, run by Australia since 1906
     // Tibet, de facto independent since 1913.
     ...assign("TIB", ["CHN.29_1"]),
   },
@@ -273,7 +290,25 @@ export default {
   // Each country's flag as it was in this year (scripts/presets/flags/, sources
   // in SOURCES.json): every era polity, and the countries that kept their modern
   // owner but flew another flag then. The rest fly the flag they fly today.
+  // Who rules whom: each colony, dominion and puppet state is its own country,
+  // directed by its overlord. kind: client = self-governing dominion or client
+  // state, protectorate = ruled colony, satellite = puppet regime. loyalty is the
+  // starting 0-100 the game hides behind a band.
+  subjects: {
+    RAJ: { overlord: "GBR", kind: "protectorate", loyalty: 60, since: "1858-08-02" }, // the Crown rules India through the Viceroy
+    CAN: { overlord: "GBR", kind: "client", loyalty: 85, since: "1867-07-01" }, // self-governing dominion; London still decides war and peace
+    AUS: { overlord: "GBR", kind: "client", loyalty: 85, since: "1901-01-01" },
+    NZL: { overlord: "GBR", kind: "client", loyalty: 85, since: "1907-09-26" },
+    SAF: { overlord: "GBR", kind: "client", loyalty: 65, since: "1910-05-31" }, // Boer resentment runs deep
+    INC: { overlord: "FRA", kind: "protectorate", loyalty: 50, since: "1887-10-17" },
+    DEI: { overlord: "NLD", kind: "protectorate", loyalty: 50, since: "1816-08-19" },
+    BCO: { overlord: "BEL", kind: "protectorate", loyalty: 55, since: "1908-11-15" },
+    MON: { overlord: "RUS", kind: "client", loyalty: 55, since: "1912-11-03" }, // Russian protection since the 1912 treaty
+  },
+
   flags: {
+    GBR: "united-kingdom", FRA: "france", RAJ: "british-raj", CAN: "canada-1868", AUS: "australia", NZL: "new-zealand", SAF: "south-africa-1912",
+    INC: "france", DEI: "netherlands", BCO: "congo-free-state",
     GER: "german-empire", AUH: "austria-hungary", RUS: "russian-empire", OTT: "ottoman-empire",
     ITA: "italy-kingdom", SRB: "serbia-kingdom", BUL: "bulgaria-kingdom", ROU: "romania-kingdom",
     ESP: "spain-1785", USA: "usa-48", JAP: "japan", CHI: "china-1912", MON: "bogd-khanate",
@@ -298,7 +333,8 @@ export default {
     "provinces, so some lines are approximate. Alsace-Lorraine (Strasbourg, Metz) is German " +
     "though the map shows it French; North Schleswig is German though shown Danish; Western " +
     "Thrace is Bulgarian though shown Greek; Udine is Italian though shown Austrian; Qingdao " +
-    "is a German lease on the Chinese coast.",
+    "is a German lease on the Chinese coast. " +
+    "The dominions (Canada, Australia, New Zealand, South Africa), the British Raj, French Indochina, the Dutch East Indies and the Belgian Congo are their own countries on the map, but each is ruled or directed by its overlord: the dominions govern themselves at home while London decides war and peace for the whole Empire, and the colonies are run by appointed governors.",
 
   startingTimelineText:
     "Sunday, 28 June 1914. An open car takes a wrong turn on a Sarajevo street and stalls. " +

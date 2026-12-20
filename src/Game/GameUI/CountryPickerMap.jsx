@@ -80,8 +80,15 @@ const resolveCountryColor = (option, palette) => {
   return fallbackColorFromCode(countryName);
 };
 
-const resolveCountryFlag = (option) => {
+// What a subject's row says about who rules it, by the kind of rule
+// (runtime/puppets.js PUPPET_KINDS).
+const SUBJECT_LABELS = { protectorate: "Colony of", satellite: "Puppet of", client: "Answers to" };
+
+const resolveCountryFlag = (option, scenarioFlags = null) => {
   if (!option) return null;
+  // The scenario's own flag first: an era flag beats today's.
+  const own = scenarioFlags?.[option.name] || scenarioFlags?.[option.code];
+  if (typeof own === "string" && own) return own;
   const direct = flagImageUrlFromGid(option.code) || (option.name ? flagImageUrlFromGid(option.name) : null);
   if (direct) return direct;
   const byAlpha2 = gidToAlpha2(option.code) || (option.name ? gidToAlpha2(option.name) : null);
@@ -200,6 +207,10 @@ const CountryPickerMap = ({
   // drawing their own — without it this renders present-day Earth. See
   // applyOwnerOverrides.
   ownerOverrides = null,
+  // The scenario's flags.json (owner name -> image), and its puppet rows
+  // (world.puppets), so a colony shows its era flag and who rules it.
+  flags = null,
+  subjects = null,
   // "country" (default): click a whole country to pick it — the new-game selector.
   // "regions": click regions to toggle them in/out of a selection — the faction
   // creator picking its starting territory. selectedRegionIds + onToggleRegion +
@@ -303,12 +314,22 @@ const CountryPickerMap = ({
     [countryOptions],
   );
 
+  // Puppet name -> { overlord, kind } for the subjects still ruled at the start.
+  const subjectOf = useMemo(() => {
+    const byName = new globalThis.Map();
+    for (const row of Array.isArray(subjects) ? subjects : []) {
+      if (row?.puppet && row?.overlord && (row.status || "active") === "active") byName.set(row.puppet, row);
+    }
+    return byName;
+  }, [subjects]);
+
   const filteredOptions = useMemo(() => {
     const q = query.trim().toLowerCase();
+    // A search for an empire finds its colonies too ("british" lists the Raj).
     return q
-      ? countryOptions.filter((c) => `${c.name} ${c.code}`.toLowerCase().includes(q))
+      ? countryOptions.filter((c) => `${c.name} ${c.code} ${subjectOf.get(c.name)?.overlord ?? ""}`.toLowerCase().includes(q))
       : countryOptions;
-  }, [countryOptions, query]);
+  }, [countryOptions, query, subjectOf]);
   // The rows the list shows: the first few, and more of them once a search has
   // narrowed it.
   const rowLimit = query.trim() ? 30 : 12;
@@ -774,7 +795,7 @@ const CountryPickerMap = ({
                   aria-hidden="true"
                   style={{
                     alignItems: "center",
-                    background: resolveCountryFlag(c) ? "rgba(0,0,0,0.3)" : resolveCountryColor(c, colorPaletteRef.current),
+                    background: resolveCountryFlag(c, flags) ? "rgba(0,0,0,0.3)" : resolveCountryColor(c, colorPaletteRef.current),
                     border: "1px solid rgba(255,255,255,0.18)",
                     borderRadius: 3,
                     boxShadow: "0 1px 3px rgba(0,0,0,0.5)",
@@ -786,9 +807,9 @@ const CountryPickerMap = ({
                     width: "1.45rem",
                   }}
                 >
-                  {resolveCountryFlag(c) ? (
+                  {resolveCountryFlag(c, flags) ? (
                     <img
-                      src={bundledFlagUrl(resolveCountryFlag(c))}
+                      src={bundledFlagUrl(resolveCountryFlag(c, flags))}
                       alt=""
                       loading="lazy"
                       style={{ display: "block", height: "100%", objectFit: "cover", width: "100%" }}
@@ -804,7 +825,17 @@ const CountryPickerMap = ({
                     />
                   )}
                 </span>
-                <span>{c.name}</span>
+                {subjectOf.get(c.name) ? (
+                  <span style={{ display: "flex", flexDirection: "column", lineHeight: 1.15, minWidth: 0 }}>
+                    <span>{c.name}</span>
+                    <span style={{ color: "rgba(255,255,255,0.55)", fontSize: "0.7rem", fontWeight: 500 }}>
+                      <span>{SUBJECT_LABELS[subjectOf.get(c.name).kind] || SUBJECT_LABELS.client}</span>{" "}
+                      <span>{subjectOf.get(c.name).overlord}</span>
+                    </span>
+                  </span>
+                ) : (
+                  <span>{c.name}</span>
+                )}
                 {c.code && c.code !== c.name && c.code.length <= 4 && (
                   <span
                     style={{

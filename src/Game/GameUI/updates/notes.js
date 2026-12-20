@@ -54,6 +54,27 @@ import { RELEASES } from "./notesReleases.js";
 // make UPDATES, newest first by date.
 const NEW_UPDATES = [
   {
+    // Colonies, dominions and puppet states are their own countries in the 1914, 1936, 1939, 1962 and
+    // 1989 scenarios, each tied to its overlord as a puppet row (spec `subjects`, build-preset.mjs); the
+    // country picker shows each scenario's own flags and who rules each country; in a game, one top bar (libraryBar.jsx strip, other.jsx nation card) holds the flag, country and overlord beside the date. Asked for by the owner,
+    // 2026-12-20.
+    id: "2026-12-colonies",
+    kind: "minor",
+    date: "2026-12-20",
+    banners: [
+      {
+        title: "Colonies, dominions and a new top bar",
+        items: [
+          "Play the British Raj, Canada, Australia, French Indochina, the Dutch East Indies, Manchukuo and more as countries of their own.",
+          "Each one answers to the power that rules it, and that power can direct it, so a colony can be loyal or plot its freedom.",
+          "In 1962 and 1989, East Germany, Poland, Hungary and the rest of the Eastern Bloc take their orders from Moscow.",
+          "When you pick a country, each one shows the flag of its year and who rules it. Search for an empire to find all its colonies.",
+          "In a game, one bar across the top shows your flag, your country and who rules it, beside the date. Click your flag to open your country.",
+        ],
+      },
+    ],
+  },
+  {
     // Modern Day starts on the player's own date (server/startsToday.js); World War II 1939 and a new
     // 1989 scenario join the website's built-in scenarios; every scenario flies each country's flag of
     // its year (scripts/presets/flags); border fixes in the 1914, 1936 and 1939 maps; the turn prompts
