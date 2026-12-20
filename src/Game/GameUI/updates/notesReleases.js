@@ -23,7 +23,7 @@ export const RELEASES = [
     kind: "release",
     version: "2.5.0",
     date: "2026-11-05",
-    title: "Open Historia 2.5",
+    title: "Turning Point 2.5",
     subtitle: "Total war, a living world, and a game that is yours",
     lead: "Two months of work in one update: wars fought out on the map by armies, aircraft and fleets, a world that answers back, and an interface in your colours and your language.",
     button: "To the main menu",

@@ -238,10 +238,10 @@ test("what the card shows, and where it gets the new app", async () => {
   assert.match(fallbackAppApk("beta"), /\/android-beta\/open-historia-beta\.apk$/);
 });
 
-test("the player's words are short and never name anything but Open Historia", () => {
+test("the player's words are short and never name anything but Turning Point", () => {
   for (const [key, text] of Object.entries(APP_MOVE_TEXTS)) {
     assert.ok(text.length <= 140, `${key} is short`);
-    assert.doesNotMatch(text.replaceAll("Open Historia", ""), /historia/i, key);
+    assert.doesNotMatch(text.replaceAll("Turning Point", ""), /historia/i, key);
   }
 });
 

@@ -481,7 +481,7 @@ export default function AppUpdateBanner() {
           ) : launch.stage === "installing" ? (
             <>
               <p style={coverText}>Android is asking to install the update. When it is done, open the game again — your games are kept.</p>
-              <p style={{ ...coverText, marginTop: "0.5rem" }}>The first time, Android asks you to allow installs from Open Historia: allow it, then go back.</p>
+              <p style={{ ...coverText, marginTop: "0.5rem" }}>The first time, Android asks you to allow installs from Turning Point: allow it, then go back.</p>
               <button type="button" className="oh-tap-row" style={quietBtn} onClick={() => setLaunch(null)}>
                 Back to the game
               </button>

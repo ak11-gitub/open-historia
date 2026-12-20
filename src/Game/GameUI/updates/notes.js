@@ -2801,7 +2801,7 @@ const NEW_UPDATES = [
         theme: "music",
         title: "The Music",
         subtitle: "A score for every campaign",
-        lead: "Open Historia has a soundtrack now, music by Scott Buckley that follows you from the menu to the battlefield.",
+        lead: "Turning Point has a soundtrack now, music by Scott Buckley that follows you from the menu to the battlefield.",
         sections: [
           {
             heading: "From the menu to the front",

@@ -7,23 +7,23 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#111113" />
   <link rel="icon" type="image/jpeg" href="/logo.png" />
-  <title>Hosting a Server — Open Historia Wiki</title>
+  <title>Hosting a Server — Turning Point Wiki</title>
   <link rel="canonical" href="https://openhistoria.com/wiki/self-hosting/" />
-  <meta name="description" content="Run Open Historia on your own machine, play offline, or reach it from your phone on the same network." />
+  <meta name="description" content="Run Turning Point on your own machine, play offline, or reach it from your phone on the same network." />
 
   <meta property="og:type" content="article" />
-  <meta property="og:site_name" content="Open Historia" />
+  <meta property="og:site_name" content="Turning Point" />
   <meta property="og:url" content="https://openhistoria.com/wiki/self-hosting/" />
-  <meta property="og:title" content="Hosting a Server — Open Historia Wiki" />
-  <meta property="og:description" content="Run Open Historia on your own machine, play offline, or reach it from your phone on the same network." />
+  <meta property="og:title" content="Hosting a Server — Turning Point Wiki" />
+  <meta property="og:description" content="Run Turning Point on your own machine, play offline, or reach it from your phone on the same network." />
   <meta property="og:image" content="https://raw.githubusercontent.com/Open-Historia/open-historia/main/public/loading_screen.jpg" />
   <meta property="og:image:type" content="image/jpeg" />
   <meta property="og:image:width" content="1280" />
   <meta property="og:image:height" content="720" />
 
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Hosting a Server — Open Historia Wiki" />
-  <meta name="twitter:description" content="Run Open Historia on your own machine, play offline, or reach it from your phone on the same network." />
+  <meta name="twitter:title" content="Hosting a Server — Turning Point Wiki" />
+  <meta name="twitter:description" content="Run Turning Point on your own machine, play offline, or reach it from your phone on the same network." />
   <meta name="twitter:image" content="https://raw.githubusercontent.com/Open-Historia/open-historia/main/public/loading_screen.jpg" />
 
   <link rel="stylesheet" href="/fonts/fonts.css" />
@@ -37,7 +37,7 @@
     {
       "@type": "ListItem",
       "position": 1,
-      "name": "Open Historia",
+      "name": "Turning Point",
       "item": "https://openhistoria.com/"
     },
     {
@@ -59,7 +59,7 @@
 <body>
 <header>
   <div class="wrap nav">
-    <a class="brand" href="/"><img class="mark" src="/icon-192.png" alt="" width="28" height="28" /> Open Historia</a>
+    <a class="brand" href="/"><img class="mark" src="/icon-192.png" alt="" width="28" height="28" /> Turning Point</a>
     <nav class="nav-links">
       <a href="/#features">Features</a>
       <a class="nav-keep" href="/wiki/">Wiki</a>
@@ -107,10 +107,10 @@
 
   <main class="wiki-main">
     <nav class="breadcrumbs" aria-label="Breadcrumb">
-      <a href="/">Open Historia</a> <span aria-hidden="true">/</span> <a href="/wiki/">Wiki</a> <span aria-hidden="true">/</span> Hosting a Server
+      <a href="/">Turning Point</a> <span aria-hidden="true">/</span> <a href="/wiki/">Wiki</a> <span aria-hidden="true">/</span> Hosting a Server
     </nav>
     <h1>Hosting a Server</h1>
-    <p class="tagline">Run Open Historia on your own machine, play offline, or reach it from your phone on the same network.</p>
+    <p class="tagline">Run Turning Point on your own machine, play offline, or reach it from your phone on the same network.</p>
     
     <nav class="wiki-toc" aria-label="On this page"><b>On this page</b><ul><li class="d2"><a href="#what-you-get">What you get</a></li><li class="d2"><a href="#running-it">Running it</a></li><li class="d2"><a href="#connecting-from-another-device">Connecting from another device</a></li><li class="d3"><a href="#read-this-before-you-open-it-up">Read this before you open it up</a></li><li class="d2"><a href="#environment-variables">Environment variables</a></li><li class="d2"><a href="#running-as-a-service">Running as a service</a></li><li class="d2"><a href="#the-map-data">The map data</a></li><li class="d2"><a href="#where-your-files-are">Where your files are</a></li><li class="d2"><a href="#privacy">Privacy</a></li><li class="d2"><a href="#next">Next</a></li></ul></nav>
     <p>The desktop app already runs a local server — that is how it works. This page is about running
@@ -233,7 +233,7 @@ in front.</p>
 <h2 id="running-as-a-service">Running as a service</h2>
 <p><strong>Linux — systemd.</strong> Create <code>/etc/systemd/system/open-historia.service</code>:</p>
 <pre><code>[Unit]
-Description=Open Historia Game Server
+Description=Turning Point Game Server
 After=network.target
 
 [Service]
@@ -276,7 +276,7 @@ it may count visits with Google Analytics and Umami, and loads neither unless yo
 stops the question altogether. A page opened from another device over the network is never
 counted. The count carries no game data.</p>
 <p>If Discord is running on the same computer, the server tells it what you are playing, so your
-profile reads &quot;Playing Open Historia&quot; with your country, scenario and date. <strong>Show what I am
+profile reads &quot;Playing Turning Point&quot; with your country, scenario and date. <strong>Show what I am
 playing on Discord</strong>, in the same Privacy section, turns it off.</p>
 <p>Importing a scenario from the Community Hub downloads its checked copy from GitHub, and GitHub&#39;s
 count of those downloads is what the hub shows as installs — the game reports nothing of its own.
@@ -293,7 +293,7 @@ count of those downloads is what the hub shows as installs — the game reports 
         <a class="prev" href="/wiki/community-hub/"><span>← Previous</span><b>The community hub</b></a>
         <a class="next" href="/wiki/mobile/"><span>Next →</span><b>Playing on your phone</b></a>
       </nav>
-    <p class="wiki-stale">Open Historia is under active development on two channels, and this
+    <p class="wiki-stale">Turning Point is under active development on two channels, and this
       wiki is written by hand — a page can fall behind a release. Last checked against the game on <b>2026-10-25</b> · main <code>6e6239c4</code> · beta <code>d7e8fa85</code>. If something
       here does not match what you see in the game, trust the game and
       <a href="https://discord.gg/QaqAK7fQAg" target="_blank" rel="noopener">say so on Discord</a>.</p>
@@ -302,7 +302,7 @@ count of those downloads is what the hub shows as installs — the game reports 
 
 <footer>
   <div class="wrap">
-    <img class="mark" src="/icon-192.png" alt="" width="22" height="22" loading="lazy" /> <b>Open Historia</b> · AGPL-3.0 licensed ·
+    <img class="mark" src="/icon-192.png" alt="" width="22" height="22" loading="lazy" /> <b>Turning Point</b> · AGPL-3.0 licensed ·
     <a href="/">Home</a> ·
     <a href="/wiki/">Wiki</a> ·
     <a href="https://github.com/Open-Historia/open-historia" target="_blank" rel="noopener">GitHub</a> ·
@@ -310,7 +310,7 @@ count of those downloads is what the hub shows as installs — the game reports 
     <a href="/privacy/">Privacy</a> ·
     <a href="/privacy/#choices" data-consent-open>Privacy choices</a> ·
     <a href="/sitemap.xml">Sitemap</a>
-    <p class="foot-legal">Open Historia is an independent, open-source project and is not affiliated with, endorsed, sponsored, approved, or authorized by Pax Historia. Pax Historia has no involvement in the development, operation, or distribution of Open Historia. Pax Historia™ and all associated trademarks, trade names, and logos are the exclusive property of Pax Historia.</p>
+    <p class="foot-legal">Turning Point is an independent, open-source project and is not affiliated with, endorsed, sponsored, approved, or authorized by Pax Historia. Pax Historia has no involvement in the development, operation, or distribution of Turning Point. Pax Historia™ and all associated trademarks, trade names, and logos are the exclusive property of Pax Historia.</p>
   </div>
 </footer>
 
