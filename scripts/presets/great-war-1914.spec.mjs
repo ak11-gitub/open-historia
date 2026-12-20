@@ -108,6 +108,16 @@ export default {
   },
 
   regionAssignments: {
+    // The disputed Himalayan districts the modern map draws apart (Kashmir,
+    // Gilgit, the Indian and Pakistani Kashmir lines, Arunachal): British India
+    // and its princely state of Jammu and Kashmir in this year, not the modern
+    // owners they otherwise kept.
+    "Z01.14_1": "GBR", "Z06.6_1": "GBR", "Z06.1_1": "GBR", "Z04.13_1": "GBR", "Z09.13_1": "GBR",
+    "Z05.35_1": "GBR", "Z09.35_1": "GBR", "Z07.3_1": "GBR",
+    // Aksai Chin and the other Chinese-held strips: Xinjiang is Chinese.
+    "Z02.28_1": "CHI", "Z03.28_1": "CHI",
+    // The strips of Tibet the modern map draws apart go with Tibet.
+    "Z03.29_1": "TIB", "Z08.29_1": "TIB",
     // German Empire in the east: Pomerania, West Prussia, Posen, Silesia and East
     // Prussia (Königsberg), plus the Memel strip.
     ...assign("GER", [...ids("POL", [16, 11, 2, 15, 5, 1, 8, 14, 12]), "RUS.21_1", "LTU.3_1"]),
@@ -259,6 +269,19 @@ export default {
     ["Sydney", "Sydney", 2, 630000],
     ["Wellington", "Wellington", 1, 70000],
   ],
+
+  // Each country's flag as it was in this year (scripts/presets/flags/, sources
+  // in SOURCES.json): every era polity, and the countries that kept their modern
+  // owner but flew another flag then. The rest fly the flag they fly today.
+  flags: {
+    GER: "german-empire", AUH: "austria-hungary", RUS: "russian-empire", OTT: "ottoman-empire",
+    ITA: "italy-kingdom", SRB: "serbia-kingdom", BUL: "bulgaria-kingdom", ROU: "romania-kingdom",
+    ESP: "spain-1785", USA: "usa-48", JAP: "japan", CHI: "china-1912", MON: "bogd-khanate",
+    TIB: "tibet", PER: "persia-1910", SIA: "siam-1855", NEJ: "nejd", SHM: "jabal-shammar", DAN: "denmark",
+    Greece: "greece-land", Afghanistan: "afghanistan-1901", Mexico: "mexico-1893", Brazil: "brazil-1889",
+    Egypt: "egypt-khedivate", Ethiopia: "ethiopia-1897", Albania: "albania-1914", Venezuela: "venezuela-1905",
+    Oman: "oman-red", Montenegro: "montenegro-kingdom",
+  },
 
   simulationRules:
     "It is 28 June 1914. In Sarajevo a young Bosnian Serb has just killed Archduke Franz " +

@@ -104,6 +104,16 @@ export default {
   },
 
   regionAssignments: {
+    // The disputed Himalayan districts the modern map draws apart (Kashmir,
+    // Gilgit, the Indian and Pakistani Kashmir lines, Arunachal): British India
+    // and its princely state of Jammu and Kashmir in this year, not the modern
+    // owners they otherwise kept.
+    "Z01.14_1": "GBR", "Z06.6_1": "GBR", "Z06.1_1": "GBR", "Z04.13_1": "GBR", "Z09.13_1": "GBR",
+    "Z05.35_1": "GBR", "Z09.35_1": "GBR", "Z07.3_1": "GBR",
+    // Aksai Chin and the other Chinese-held strips: Xinjiang is Chinese.
+    "Z02.28_1": "CHI", "Z03.28_1": "CHI",
+    // The strips of Tibet the modern map draws apart go with Tibet.
+    "Z03.29_1": "TIB", "Z08.29_1": "TIB",
     // East Prussia (Königsberg) is German; Memel is Lithuanian (since 1923).
     ...assign("GER", ["RUS.21_1"]),
     // Interwar Poland's east: Lwów, Stanisławów, Tarnopol, Volhynia, Polesie,
@@ -243,6 +253,19 @@ export default {
     ["Melbourne", "Melbourne", 2, 1000000],
     ["Wellington", "Wellington", 1, 150000],
   ],
+
+  // Each country's flag as it was in this year (scripts/presets/flags/, sources
+  // in SOURCES.json): every era polity, and the countries that kept their modern
+  // owner but flew another flag then. The rest fly the flag they fly today.
+  flags: {
+    GER: "germany-1935", POL: "poland", CZS: "czechoslovakia", ITA: "italy-kingdom", SOV: "soviet-1924",
+    ESP: "spain-republic", USA: "usa-48", JAP: "japan", MAN: "manchukuo", CHI: "roc", TIB: "tibet",
+    MON: "mongolia-1930", TUV: "tuva-1933", YUG: "yugoslavia-kingdom", ROU: "romania-kingdom",
+    BUL: "bulgaria-kingdom", SIA: "thailand", DAN: "denmark", LIT: "lithuania",
+    Afghanistan: "afghanistan-1931", Egypt: "egypt-kingdom", Ethiopia: "ethiopia-1897", Greece: "greece-land",
+    Iran: "iran-1925", Iraq: "iraq-1924", "Saudi Arabia": "saudi-1934", Yemen: "yemen-mutawakkilite",
+    Oman: "oman-red", Brazil: "brazil-1889", Mexico: "mexico-1934", Venezuela: "venezuela-1930",
+  },
 
   simulationRules:
     "It is 7 March 1936. German troops have just reoccupied the demilitarised Rhineland, " +

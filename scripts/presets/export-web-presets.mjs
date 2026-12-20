@@ -23,7 +23,11 @@ const SCENARIOS_DIR = path.join(ROOT, "server", "data", "scenarios");
 const OUT_DIR = path.join(ROOT, "public", "presets");
 
 // Oldest first: the order the library lists them after Modern Day.
-const WEB_PRESETS = ["great-war-1914", "rhineland-1936", "missile-crisis-1962"];
+const WEB_PRESETS = ["great-war-1914", "rhineland-1936", "wwii-1939", "missile-crisis-1962", "fall-of-the-wall-1989"];
+// Raise a preset's revision when its content changes: the website then replaces
+// the copy a player already has, unless they have a game on it (libraryStore.js
+// seedBuiltInPresets). 2: historical flags and corrected borders.
+const REVISIONS = { "great-war-1914": 2, "rhineland-1936": 2, "missile-crisis-1962": 2 };
 
 const readJson = (dir, rel, fallback) => {
   const file = path.join(dir, rel);
@@ -68,6 +72,10 @@ const bundleOf = (id) => {
         ? { contentType: meta.coverImageContentType || "image/jpeg", data: readFileSync(coverFile).toString("base64"), encoding: "base64", fileName: "cover-image.bin", mode: "embedded" }
         : { fileName: "cover-image.bin", mode: "default" },
       colors: { data: readJson(dir, "colors.json", {}), fileName: "colors.json", mode: "embedded" },
+      // Each country's flag in that year, when the preset names them (build-preset.mjs).
+      flags: existsSync(path.join(dir, "flags.json"))
+        ? { data: readJson(dir, "flags.json", {}), fileName: "flags.json", mode: "embedded" }
+        : { fileName: "flags.json", mode: "default" },
       regionsGeojson: json("regionsGeojson", "regions.geojson"),
       citiesGeojson: json("citiesGeojson", "cities.geojson"),
     },
@@ -82,7 +90,7 @@ for (const id of WEB_PRESETS) {
   const bundle = bundleOf(id);
   const body = JSON.stringify(bundle);
   writeFileSync(path.join(OUT_DIR, `${id}.json`), body, "utf8");
-  index.push({ id, name: bundle.scenario.name, revision: 1 });
+  index.push({ id, name: bundle.scenario.name, revision: REVISIONS[id] ?? 1 });
   console.log(`web preset: ${id} → public/presets/${id}.json (${Math.round(body.length / 1024)} KB)`);
 }
 writeFileSync(path.join(OUT_DIR, "index.json"), `${JSON.stringify({ presets: index }, null, 2)}\n`, "utf8");

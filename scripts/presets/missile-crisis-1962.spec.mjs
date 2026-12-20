@@ -221,6 +221,22 @@ export default {
     ["Wellington", "Wellington", 1, 150000],
   ],
 
+  // Each country's flag as it was in this year (scripts/presets/flags/, sources
+  // in SOURCES.json): every era polity, and the countries that kept their modern
+  // owner but flew another flag then. The rest fly the flag they fly today.
+  flags: {
+    SOV: "soviet-1955", FRG: "germany", GDR: "east-germany", CZS: "czechoslovakia", YUG: "yugoslavia-sfr",
+    DRV: "north-vietnam", RVN: "south-vietnam", ESP: "spain-1945", FRN: "rhodesia-nyasaland",
+    TAN: "tanganyika", UAR: "uar", SYR: "syria-1932", ETH: "ethiopia-1897", SUD: "sudan-1956",
+    ZAF: "south-africa-1928",
+    Afghanistan: "afghanistan-1931", Albania: "albania-1946", Bulgaria: "bulgaria-1948", Romania: "romania-1952",
+    Canada: "canada-1957", Iran: "iran-1925", Iraq: "iraq-1959", Libya: "libya-1951", "Burkina Faso": "upper-volta",
+    "Democratic Republic of the Congo": "congo-leopoldville", Burundi: "burundi-1962", Rwanda: "rwanda-1962",
+    Laos: "laos-kingdom", Myanmar: "burma-1948", Malaysia: "malaya", Yemen: "north-yemen",
+    Mauritania: "mauritania-1959", Cameroon: "cameroon-1961", "Sri Lanka": "ceylon-1951",
+    Mongolia: "mongolia-1945", Greece: "greece-land", "Saudi Arabia": "saudi-1938", Mexico: "mexico-1934",
+  },
+
   simulationRules:
     "It is 16 October 1962. This morning President Kennedy was shown U-2 photographs of " +
     "Soviet medium-range ballistic missile sites being built in Cuba. Khrushchev does not " +

@@ -54,6 +54,79 @@ import { RELEASES } from "./notesReleases.js";
 // make UPDATES, newest first by date.
 const NEW_UPDATES = [
   {
+    // Modern Day starts on the player's own date (server/startsToday.js); World War II 1939 and a new
+    // 1989 scenario join the website's built-in scenarios; every scenario flies each country's flag of
+    // its year (scripts/presets/flags); border fixes in the 1914, 1936 and 1939 maps; the turn prompts
+    // keep history's turning points unless the game changed their causes, bring each era's own
+    // troubles, and summarise the whole world (defaultPrompts.json). Asked for by the owner, 2026-12-20.
+    id: "2026-12-living-history",
+    kind: "major",
+    date: "2026-12-20",
+    banners: [
+      {
+        theme: "livingHistory",
+        scene: "today",
+        title: "History, live",
+        subtitle: "Modern Day starts today, and the past keeps its course",
+        lead: "Start a Modern Day game and it begins on today's date, in the world as it really stands. Go back to 1914, 1939 or 1989 and history's great events still come, unless you change their causes.",
+        sections: [
+          {
+            heading: "Today, every day",
+            icon: "sun",
+            items: [
+              "A new Modern Day game starts on today's date, with the leaders, wars and alliances of today.",
+              "Games you already started keep their own date.",
+            ],
+          },
+          {
+            heading: "Two new moments",
+            icon: "map",
+            items: [
+              "World War II, 1939: the morning Germany invades Poland.",
+              "The Wall Comes Down, 1989: the night the Berlin Wall opens, with the Soviet Union, two Germanys and two Yemens.",
+              "Both are in your Scenarios beside The Last Summer, The Gathering Storm and Thirteen Days.",
+            ],
+          },
+          {
+            heading: "History keeps its course",
+            icon: "book",
+            items: [
+              "Wars, revolutions, depressions and elections still arrive on their dates unless you change their causes, not just nudge them.",
+              "Each era brings its own troubles to every country, yours too: epidemics, strikes, crashes, coups and revolts.",
+              "After each turn the summary tells you what happened across the whole world, not only what your orders did.",
+            ],
+          },
+        ],
+      },
+      {
+        theme: "livingHistory",
+        scene: "flags",
+        title: "The right flags",
+        subtitle: "Every country flies the flag of its year",
+        lead: "In every historical scenario, each country now flies the flag it flew on that date, from the Ottoman crescent of 1914 to East Germany's hammer and compass.",
+        sections: [
+          {
+            heading: "Flags of their time",
+            icon: "flag",
+            items: [
+              "Empires, kingdoms and republics that no longer exist fly their own flags instead of none or today's.",
+              "Countries whose flag has changed since, such as Greece, Iran, Iraq or Afghanistan, fly the one they had then.",
+            ],
+          },
+          {
+            heading: "Truer borders",
+            icon: "map",
+            items: [
+              "Kashmir and the Himalayan borderlands are British in 1914, 1936 and 1939, and Tibet is its own country through 1939.",
+              "In 1939, Korea is Japanese, Cyprus and southern Sudan are British, and Tuva is its own republic.",
+            ],
+          },
+        ],
+        button: "Back to history",
+      },
+    ],
+  },
+  {
     // The game is renamed Turning Point (chosen by the owner, 2026-12-20), with built-in historical
     // scenarios (scripts/presets/*-1914/1936/1962 specs, seeded on the website by web/libraryStore.js
     // seedBuiltInPresets), a brass interface theme as the new default, and a free website that installs

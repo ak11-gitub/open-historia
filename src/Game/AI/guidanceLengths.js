@@ -25,7 +25,6 @@ const LENGTHS = [
   ["27iifwkovf2", 1587],
   ["290lylkq3bt", 1846],
   ["2a8pnfmf7zx", 7204],
-  ["3hh82xw3oc", 2211],
   ["3pgztmnodt", 1192],
   ["acw1b5knmx", 1563],
   ["di3xvtb5hc", 489],
