@@ -1,0 +1,10 @@
+mobile/
+tools/
+site/
+wiki/
+public/
+server/seed/
+scripts/
+src/runtime/generated/
+**/*.test.js
+**/*.test.ts
