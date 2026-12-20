@@ -320,7 +320,6 @@ export default {
 
   simulationRules:
     "It is 28 June 1914. In Sarajevo a young Bosnian Serb has just killed Archduke Franz " +
-    "The dominions (Canada, Australia, New Zealand, South Africa), the British Raj, French Indochina, the Dutch East Indies and the Belgian Congo are their own countries on the map, but each is ruled or directed by its overlord: the dominions govern themselves at home while London decides war and peace for the whole Empire, and the colonies are run by appointed governors. " +
     "Ferdinand, heir to the Austro-Hungarian throne. No war has been declared. Two blocs face " +
     "each other: the Triple Alliance (Germany, Austria-Hungary and a wavering Italy) and the " +
     "Triple Entente (France, Russia and Britain, the last bound only loosely). Serbia is backed " +
@@ -334,7 +333,8 @@ export default {
     "provinces, so some lines are approximate. Alsace-Lorraine (Strasbourg, Metz) is German " +
     "though the map shows it French; North Schleswig is German though shown Danish; Western " +
     "Thrace is Bulgarian though shown Greek; Udine is Italian though shown Austrian; Qingdao " +
-    "is a German lease on the Chinese coast.",
+    "is a German lease on the Chinese coast. " +
+    "The dominions (Canada, Australia, New Zealand, South Africa), the British Raj, French Indochina, the Dutch East Indies and the Belgian Congo are their own countries on the map, but each is ruled or directed by its overlord: the dominions govern themselves at home while London decides war and peace for the whole Empire, and the colonies are run by appointed governors.",
 
   startingTimelineText:
     "Sunday, 28 June 1914. An open car takes a wrong turn on a Sarajevo street and stalls. " +

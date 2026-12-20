@@ -263,7 +263,6 @@ export default {
 
   simulationRules:
     "It is 16 October 1962. This morning President Kennedy was shown U-2 photographs of " +
-    "Portuguese Angola and Mozambique are their own countries on the map but ruled from Lisbon, and Angola is already in revolt. The Federation of Rhodesia and Nyasaland governs itself under the British Crown. East Germany, Czechoslovakia, Poland, Hungary, Bulgaria, Romania and Mongolia are Soviet satellites: separate countries whose governments take their direction from Moscow. " +
     "Soviet medium-range ballistic missile sites being built in Cuba. Khrushchev does not " +
     "know he has been found out. The US has a large lead in long-range nuclear missiles and " +
     "Jupiter missiles in Turkey and Italy; the USSR has far fewer ICBMs and wants to close the " +
@@ -278,7 +277,8 @@ export default {
     "republicans. Technology must reflect 1962: hydrogen bombs, early ICBMs and Polaris " +
     "submarines, U-2 spy planes, satellites in orbit, jet fighters, no personal computers " +
     "or internet. Map notes: West Berlin is shown East German; Western New Guinea is under UN " +
-    "administration though shown Dutch; Sikkim is an Indian protectorate.",
+    "administration though shown Dutch; Sikkim is an Indian protectorate. " +
+    "Portuguese Angola and Mozambique are their own countries on the map but ruled from Lisbon, and Angola is already in revolt. The Federation of Rhodesia and Nyasaland governs itself under the British Crown. East Germany, Czechoslovakia, Poland, Hungary, Bulgaria, Romania and Mongolia are Soviet satellites: separate countries whose governments take their direction from Moscow.",
 
   startingTimelineText:
     "Tuesday, 16 October 1962. At 8:45 in the morning, the National Security Adviser walks " +

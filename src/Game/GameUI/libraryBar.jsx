@@ -4182,6 +4182,8 @@ const LibraryTopBar = ({ onOpenSettings }) => {
     setCustomRegionData(null);
     setPickerOwnerOverrides(null);
     setPickerColors(null);
+    setPickerFlags(null);
+    setPickerSubjects([]);
     setPickerBackground(null);
   };
 
@@ -4453,6 +4455,7 @@ const LibraryTopBar = ({ onOpenSettings }) => {
         seedWorld: {
           ownerCodes: [...new Set(Object.values(seed.world?.regionOwnershipOverrides ?? {}))].sort(),
           polityOverrides: seed.world?.polityOverrides ?? {},
+          puppets: Array.isArray(seed.world?.puppets) ? seed.world.puppets : [],
         },
         background: seed.world?.background,
       },
@@ -4476,8 +4479,12 @@ const LibraryTopBar = ({ onOpenSettings }) => {
           scenario.countryNameOverrides,
         ));
         setPickerOwnerOverrides(seedWorld.regionOwnershipOverrides ?? null);
+        setPickerSubjects(Array.isArray(seedWorld.puppets) ? seedWorld.puppets : []);
         downloadScenarioJsonAsset(scenario.id, "colors")
           .then((colors) => { if (colors && typeof colors === "object" && isCurrent()) setPickerColors(colors); })
+          .catch(() => {});
+        downloadScenarioJsonAsset(scenario.id, "flags")
+          .then((flags) => { if (flags && typeof flags === "object" && isCurrent()) setPickerFlags(flags); })
           .catch(() => {});
         // The map editor just saved custom region geometry — load it so the
         // country picker renders the scenario's actual map, not the stock seed.

@@ -245,7 +245,6 @@ export default {
 
   simulationRules:
     "It is the evening of 9 November 1989. At a televised press conference in East Berlin, the " +
-    "East Germany, Czechoslovakia, Poland, Hungary, Bulgaria and Mongolia are Soviet satellites and Afghanistan a Soviet client: separate countries that have taken their direction from Moscow, though Gorbachev will no longer send tanks to keep them in line. " +
     "Politburo spokesman Günter Schabowski has just said, by mistake, that East Germans may " +
     "cross the border 'immediately'. Crowds are gathering at the checkpoints, and before " +
     "midnight the guards at Bornholmer Strasse will open the gates. The Eastern Bloc is coming " +
@@ -265,7 +264,8 @@ export default {
     "1989: personal computers but no public web, no mobile internet, satellite TV, cruise " +
     "missiles, the first stealth aircraft, nuclear arsenals at their Cold War height. " +
     "Map notes: West Berlin is a Western enclave inside East Germany, shown East German; the " +
-    "Western Sahara is contested by the Polisario Front, which holds its eastern strip.",
+    "Western Sahara is contested by the Polisario Front, which holds its eastern strip. " +
+    "East Germany, Czechoslovakia, Poland, Hungary, Bulgaria and Mongolia are Soviet satellites and Afghanistan a Soviet client: separate countries that have taken their direction from Moscow, though Gorbachev will no longer send tanks to keep them in line.",
 
   startingTimelineText:
     "Thursday, 9 November 1989. Just before seven in the evening, a tired Politburo spokesman " +

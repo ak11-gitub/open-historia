@@ -307,7 +307,6 @@ export default {
 
   simulationRules:
     "It is 7 March 1936. German troops have just reoccupied the demilitarised Rhineland, " +
-    "The dominions (Canada, Australia, New Zealand, South Africa), the British Raj, French Indochina, the Dutch East Indies and the Belgian Congo are their own countries on the map, each ruled or directed by its overlord; Manchukuo is a Japanese puppet, and Mongolia and Tuva are Soviet satellites. " +
     "breaking the Treaty of Versailles and the Locarno Pact. France has a larger army but a " +
     "caretaker government weeks from an election; Britain is unwilling to fight over it. " +
     "Italy is fighting in Ethiopia: Addis Ababa has not fallen yet, and the League of Nations " +
@@ -321,7 +320,8 @@ export default {
     "weapons, no radar in service yet, biplanes giving way to monoplanes, battleships and " +
     "early carriers at sea. Map notes: Danzig is a Free City under the League though shown " +
     "Polish; Finnish Karelia (Viipuri) is Finnish though shown Soviet; southern Sakhalin is " +
-    "Japanese though shown Soviet; Fiume and Zara are Italian.",
+    "Japanese though shown Soviet; Fiume and Zara are Italian. " +
+    "The dominions (Canada, Australia, New Zealand, South Africa), the British Raj, French Indochina, the Dutch East Indies and the Belgian Congo are their own countries on the map, each ruled or directed by its overlord; Manchukuo is a Japanese puppet, and Mongolia and Tuva are Soviet satellites.",
 
   startingTimelineText:
     "Saturday, 7 March 1936. At dawn, three battalions of German infantry cross the Rhine " +

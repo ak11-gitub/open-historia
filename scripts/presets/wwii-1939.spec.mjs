@@ -374,7 +374,6 @@ export default {
 
   simulationRules:
     "It is 1 September 1939. Germany has just invaded Poland; Britain and France will " +
-    "The dominions (Canada, Australia, New Zealand, South Africa), the British Raj, French Indochina, the Dutch East Indies and the Belgian Congo are their own countries on the map, each ruled or directed by its overlord; Manchukuo is a Japanese puppet, and Mongolia and Tuva are Soviet satellites. Slovakia is a German client state. " +
     "declare war within 48 hours, beginning the Second World War. The Molotov–Ribbentrop " +
     "Pact is in force: the USSR will invade eastern Poland on 17 September and is not yet a " +
     "belligerent. The Baltic states (Estonia, Latvia, Lithuania) and Romanian Bessarabia are " +
@@ -390,7 +389,8 @@ export default {
     "sea. Colonial empires (British, French, Dutch, Belgian, Portuguese) are intact and " +
     "supply manpower and resources to their mother countries. Note that the map shows modern " +
     "province borders approximating 1939 control; the Polish Corridor, Danzig and the exact " +
-    "Sudeten line are approximate.",
+    "Sudeten line are approximate. " +
+    "The dominions (Canada, Australia, New Zealand, South Africa), the British Raj, French Indochina, the Dutch East Indies and the Belgian Congo are their own countries on the map, each ruled or directed by its overlord; Manchukuo is a Japanese puppet, and Mongolia and Tuva are Soviet satellites. Slovakia is a German client state.",
 
   startingTimelineText:
     "September 1939. At dawn the German battleship Schleswig-Holstein opens fire on the Polish " +
